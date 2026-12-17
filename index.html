@@ -1,55 +1,72 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TRACE — le jeu de rôle dont le maître du jeu improvise</title>
-<meta name="description" content="TRACE est un jeu de rôle solo pour macOS, Windows et Linux. Vous écrivez ce que fait votre personnage ; un maître du jeu répond, lance les dés et fait vivre le monde. Téléchargement et guide d'installation.">
+<title>TRACE — A solo RPG with an AI Game Master</title>
+<meta name="description" content="Write your own actions. An AI Game Master improvises while the game engine tracks every roll and its consequences. Free open alpha for Windows, macOS and Linux. Requires a compatible AI account.">
 <meta name="theme-color" content="#0e1210">
-<meta property="og:title" content="TRACE — le jeu de rôle dont le maître du jeu improvise">
-<meta property="og:description" content="Trois campagnes, la création libre de mondes, des scènes illustrées. Pour macOS, Windows et Linux.">
-<meta property="og:image" content="https://play-trace.github.io/assets/img/keravel.webp">
-<meta property="og:url" content="https://play-trace.github.io/">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://play-trace.github.io/">
+<link rel="alternate" hreflang="fr" href="https://play-trace.github.io/fr/">
+<link rel="alternate" hreflang="en" href="https://play-trace.github.io/">
+<link rel="alternate" hreflang="x-default" href="https://play-trace.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TRACE">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://play-trace.github.io/">
+<meta property="og:title" content="TRACE — A solo RPG with an AI Game Master">
+<meta property="og:description" content="Write your own actions. An AI Game Master improvises while the game engine tracks every roll and its consequences. Free open alpha for Windows, macOS and Linux. Requires a compatible AI account.">
+<meta property="og:image" content="https://play-trace.github.io/assets/game/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TRACE, the game table and the village of Kéravel">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Keep the original French preview link working.
+  if (new URLSearchParams(location.search).get("lang") === "fr") {
+    location.replace("fr/" + location.hash);
+  }
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230e1210'/%3E%3Cpath d='M14 20h36M32 20v28' stroke='%23dac39b' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/keravel.webp">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add("js");</script>
+
 </head>
 <body data-releases="vlefils/trace-releases">
-<a class="skip" href="#main">Aller au contenu</a>
+<a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
 <header class="topbar" id="topbar">
-  <a class="brand" href="#top" aria-label="TRACE, haut de page">
+  <a class="brand" href="#top" aria-label="TRACE, back to top">
     <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 18h40M32 18v32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
     <span>TRACE</span>
   </a>
   <nav class="topnav" aria-label="Sections">
-    <a href="#jeu">Le jeu</a>
-    <a href="#demo">Démo</a>
-    <a href="#mondes">Mondes</a>
-    <a href="#telecharger">Télécharger</a>
-    <a class="topnav-cta" href="#installer">Installer</a>
+    <a href="#apercu">Gameplay</a>
+    <a href="#demo">Demo</a>
+    <a href="#jeu">How it works</a>
+    <a href="#mondes">Worlds</a>
+    <a class="topnav-cta" href="#telecharger">Download</a>
+  </nav>
+  <nav class="languages" aria-label="Language">
+    <a lang="fr" hreflang="fr" href="fr/" aria-label="Français">FR</a>
+    <a lang="en" hreflang="en" href="./" aria-label="English" aria-current="page">EN</a>
   </nav>
 </header>
-
-<nav class="rail" aria-hidden="true">
+<div class="rail" aria-hidden="true">
   <span class="rail-line"><span id="rail-fill"></span></span>
-  <a href="#top" data-rail="top"><i></i><b>Accueil</b></a>
-  <a href="#jeu" data-rail="jeu"><i></i><b>Le jeu</b></a>
-  <a href="#demo" data-rail="demo"><i></i><b>Démo</b></a>
-  <a href="#mondes" data-rail="mondes"><i></i><b>Mondes</b></a>
-  <a href="#telecharger" data-rail="telecharger"><i></i><b>Télécharger</b></a>
-  <a href="#installer" data-rail="installer"><i></i><b>Installer</b></a>
-  <a href="#faq" data-rail="faq"><i></i><b>Questions</b></a>
-</nav>
-
+  <i data-rail="top"></i>
+  <i data-rail="apercu"></i>
+  <i data-rail="demo"></i>
+  <i data-rail="jeu"></i>
+  <i data-rail="mondes"></i>
+  <i data-rail="telecharger"></i>
+  <i data-rail="installer"></i>
+  <i data-rail="faq"></i>
+</div>
 <main id="main">
 
 <!-- ───────────── Accueil ───────────── -->
@@ -63,113 +80,135 @@
   </div>
 
   <div class="hero-copy">
-    <p class="eyebrow">Jeu de rôle solo · macOS · Windows · Linux</p>
+    <p class="eyebrow">Solo RPG · Open alpha</p>
     <h1 class="title">
       <svg class="title-svg" viewBox="0 0 1000 250" role="img" aria-label="TRACE">
         <text x="512" y="200" text-anchor="middle" class="title-text">TRACE</text>
       </svg>
     </h1>
-    <p class="lede">Vous écrivez ce que fait votre personnage. Un maître du jeu vous répond, lance les dés et fait vivre le monde autour de vous.</p>
+    <p class="lede">An AI Game Master. A world that remembers.</p>
+    <p class="pitch">Write what you want to try. The GM improvises what happens next. The game engine rolls the dice and tracks your choices.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#installer" data-magnetic>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13m0 0-5-5m5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Installer TRACE
-      </a>
-      <a class="btn btn-ghost" href="#demo">Jouer une scène d'essai</a>
+      <a class="btn btn-primary" href="#demo">Play the demo</a>
+      <a class="btn btn-ghost" href="#telecharger">Download for free</a>
     </div>
-    <!-- The install guide hands Codex or Claude Code a prompt that downloads the package itself. -->
-    <p class="hero-manual">Votre assistant installe TRACE pour vous. <a href="#telecharger">Pour télécharger manuellement</a></p>
-    <p class="hero-note" id="hero-note">macOS, Windows et Linux · Codex, Claude Code ou ChatGPT</p>
+    <p class="hero-manual">To play on desktop, you need internet access and an account for ChatGPT (experimental), Codex or Claude Code. Your account limits apply.</p>
+    <p class="hero-note"><span id="hero-note"></span>Windows · macOS · Linux</p>
   </div>
-
-  <div class="worlds-switch" id="worlds-switch" role="group" aria-label="Choisir le décor affiché">
-    <button type="button" class="is-on" data-world="0"><span>Kéravel, 1926</span><small>Les Voix sous le plancher</small><i></i></button>
-    <button type="button" data-world="1"><span>Secteur 7</span><small>Projet Séraphin</small><i></i></button>
-    <button type="button" data-world="2"><span>Paradise</span><small>The Hub</small><i></i></button>
+  <div class="worlds-switch" id="worlds-switch" role="group" aria-labelledby="worlds-label">
+        <strong id="worlds-label">Explore the settings</strong>
+    <button type="button" class="is-on" data-world="0" aria-pressed="true"><span>Kéravel, 1926</span><small>Les Voix sous le plancher</small><i></i></button>
+    <button type="button" data-world="1" aria-pressed="false"><span>Sector 7</span><small>Projet Séraphin</small><i></i></button>
+    <button type="button" data-world="2" aria-pressed="false"><span>Paradise</span><small>The Hub</small><i></i></button>
   </div>
 </section>
 
-<!-- ───────────── Le jeu ───────────── -->
-<section class="section" id="jeu" data-section>
+
+<section class="section showcase" id="apercu" data-section>
   <div class="wrap">
-    <p class="kicker reveal">Le jeu</p>
-    <h2 class="reveal">Un maître du jeu, pas un menu</h2>
-    <div class="intro">
-      <p class="reveal">Dans TRACE, il n'y a pas de liste d'actions à cocher. Vous décrivez un geste, une réplique ou une prise de risque, comme autour d'une table. Le maître du jeu interprète, raconte la suite et laisse le monde réagir.</p>
-      <p class="reveal">Derrière lui, un moteur tient les comptes&nbsp;: les dés, la santé, l'argent, les objets et les trajets sont calculés, pas improvisés. Le récit suit ce qui s'est réellement passé.</p>
+    <p class="kicker">Gameplay</p>
+    <h2>At the table</h2>
+    <div class="gallery">
+      <div class="screen">
+        <video controls playsinline preload="none" poster="assets/game/en/overview.jpg" aria-label="What do you do? A turn in TRACE">
+          <source src="assets/game/en/trace.mp4" type="video/mp4">
+          <track kind="captions" src="assets/game/en/fr.vtt" srclang="fr" label="Français">
+          <track kind="captions" src="assets/game/en/en.vtt" srclang="en" label="English" default>
+        </video>
+        <a class="zoom" hidden target="_blank" rel="noopener" aria-label="Enlarge screenshot"><img alt=""></a>
+      </div>
+      <div class="gallery-list">
+        <a href="assets/game/en/trace.mp4" aria-current="true"><span>▷</span>Watch video <small>1:28</small></a>
+        <a href="assets/game/en/scene.jpg" data-caption="Write your action below the story. The scene on the left shows your surroundings and the paths ahead."><span>01</span>Scene</a>
+        <a href="assets/game/en/atlas.jpg" data-caption="Known locations and the routes between them appear as you explore."><span>02</span>Atlas</a>
+        <a href="assets/game/en/grid.jpg" data-caption="Plan a move on the grid. In tactical combat, your position and obstacles matter."><span>03</span>Tactical grid</a>
+        <a href="assets/game/en/journal.jpg" data-caption="Look up a promise, a name or an objective before picking up where you left off."><span>04</span>Journal</a>
+        <a href="assets/game/en/bag.jpg" data-caption="Inspect a key, use an item or check how many coins you have left."><span>05</span>Inventory</a>
+      </div>
+      <p class="caption" aria-live="polite">Scripted gameplay demo with English narration and captions in English and French.</p>
     </div>
-
-    <ul class="stats reveal" aria-label="Quelques chiffres">
-      <li><strong data-count="3">3</strong><span>campagnes écrites</span></li>
-      <li><strong data-count="37">37</strong><span>lieux à explorer dans Paradise</span></li>
-      <li><strong data-count="8" data-suffix=" s">8 s</strong><span>par réponse, médiane mesurée sur une partie de 109 tours</span></li>
-      <li><strong data-count="2">2</strong><span>styles de maître du jeu</span></li>
-    </ul>
-
-    <div class="features">
-      <article class="card reveal" data-spot>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24l3.5-1L24 8.5 21.5 6 7 20.5 6 24zM19 8.5l2.5 2.5M6 27h20"/></svg>
-        <h3>Vous écrivez, le MJ répond</h3>
-        <p>Aucune action imposée. Vous pouvez même préciser votre geste pendant que la réponse arrive.</p>
-      </article>
-      <article class="card reveal" data-spot>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10.5 6v12L16 28 5.5 22V10L16 4zM16 4v8m0 0l10.5-2M16 12L5.5 10M16 12l-5 9m5-9l5 9m-10 0h10m-10 0l-5.5 1m15.5-1l5.5 1M11 21l5 7 5-7"/></svg>
-        <h3>Le moteur tient les comptes</h3>
-        <p>Règles de la cinquième édition&nbsp;: caractéristiques, compétences, niveaux et points de vie sont calculés par le moteur. Chaque jet et chaque blessure s'affichent sous le récit, si vous le souhaitez.</p>
-      </article>
-      <article class="card reveal" data-spot>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h15a3 3 0 013 3v19H10a3 3 0 01-3-3V5zm0 19a3 3 0 013-3h15M12 10h8m-8 4h6"/></svg>
-        <h3>Le monde se souvient</h3>
-        <p>Chaque partie garde sa table, ses événements et le carnet du MJ. Les personnages retiennent ce que vous avez fait.</p>
-      </article>
-      <article class="card reveal" data-spot>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v18H5V7zm0 14l6.5-6.5 5 5 3.5-3.5L27 23M20.5 12.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
-        <h3>Des scènes illustrées</h3>
-        <p>Chaque nouveau lieu et chaque nouveau visage reçoivent leur image, et le MJ en ajoute aux moments forts. Votre portrait, généré à la création, sert de référence. Avec Codex uniquement.</p>
-      </article>
-      <article class="card reveal" data-spot>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 13H4V8m0 5c2.5-4.5 7-7 12-7 6.5 0 12 5 12 11s-5.5 11-12 11c-4.5 0-8.5-2.5-10.5-6"/></svg>
-        <h3>Le droit à l'erreur</h3>
-        <p>Vous pouvez remplacer votre dernière action. Ses conséquences sont annulées et l'ancienne version reste consultable.</p>
-      </article>
-      <article class="card reveal" data-spot>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M7 9h18M7 9l-4 8a4 4 0 008 0L7 9zm18 0l-4 8a4 4 0 008 0l-4-8zM11 27h10"/></svg>
-        <h3>Deux styles de table</h3>
-        <p>Cool pour une histoire fluide, strict pour un suivi serré de ce que vous possédez vraiment. Le style se change en cours de partie.</p>
-      </article>
-    </div>
+    <dialog aria-label="Screenshot">
+      <form method="dialog"><button class="btn btn-ghost">Close ×</button></form>
+      <img alt="">
+    </dialog>
   </div>
 </section>
-
-<!-- ───────────── Démo ───────────── -->
+<!-- ───────────── Demo ───────────── -->
 <section class="section section-demo" id="demo" data-section>
   <div class="wrap demo-grid">
     <div class="demo-copy">
-      <p class="kicker reveal">Démo</p>
-      <h2 class="reveal">Jouez une scène, ici même</h2>
-      <p class="reveal">Vous êtes Alix, aventurière, dans la cour d'un fort tenu par des pillards. Choisissez une action&nbsp;: les dés sont vraiment lancés dans votre navigateur.</p>
-      <p class="reveal">Changez ensuite le style du maître du jeu et réclamez une charrette que vous n'avez jamais eue. La différence entre <em>cool</em> et <em>strict</em> se voit tout de suite.</p>
-      <dl class="sheet reveal" aria-label="Fiche d'Alix">
-        <div><dt>Alix</dt><dd>Aventurière</dd></div>
-        <div><dt>Points de vie</dt><dd><span id="hp-value">28</span> / 28 <span class="hp"><i id="hp-bar"></i></span></dd></div>
-        <div><dt>Discrétion</dt><dd>+4</dd></div>
-        <div><dt>Charisme</dt><dd>+1</dd></div>
+      <p class="kicker reveal">Demo</p>
+      <h2 class="reveal">Play a scene right here</h2>
+      <p class="reveal">You play as Alix. This scene is scripted. The dice roll in your browser. No account or installation needed.</p>
+      <details class="demo-info" open>
+        <summary>Alix’s stats and GM styles</summary>
+        <p>Ask for a cart you never owned. Compare how the GM responds in <em>relaxed</em> and <em>strict</em> mode.</p>
+      <dl class="sheet reveal" aria-label="Alix’s stats">
+        <div><dt>Alix</dt><dd>Adventurer</dd></div>
+        <div><dt>Hit points</dt><dd><span id="hp-value">28</span> / 28 <span class="hp"><i id="hp-bar"></i></span></dd></div>
+        <div><dt>Stealth</dt><dd>+4</dd></div>
+        <div><dt>Charisma</dt><dd>+1</dd></div>
       </dl>
+      </details>
     </div>
 
     <div class="table reveal" id="table">
       <div class="table-head">
-        <span class="table-place">Fort des Cendres · cour intérieure</span>
-        <div class="segmented" role="group" aria-label="Style du maître du jeu">
-          <button type="button" data-profile="cool" aria-pressed="true">Cool</button>
+        <span class="table-place">Ash Fort · Inner courtyard</span>
+        <div class="segmented" role="group" aria-label="GM style">
+          <button type="button" data-profile="cool" aria-pressed="true">Relaxed</button>
           <button type="button" data-profile="strict" aria-pressed="false">Strict</button>
         </div>
       </div>
       <div class="table-feed" id="feed" aria-live="polite">
-        <p class="gm">Crépuscule sur le fort des Cendres. Depuis la porte des écuries, une arbalétrière surveille la cour ; elle ne t'a pas repérée. La chapelle est de l'autre côté, et la cour offre peu de couvert. Que fais-tu ?</p>
+        <p class="gm">Dusk settles over Ash Fort. A guard with a crossbow watches the courtyard from the stable door. She hasn’t spotted you. The chapel is on the far side and there’s little cover. What do you do?</p>
       </div>
-      <div class="table-choices" id="choices"></div>
-      <p class="table-note">Scène de démonstration écrite à l'avance. Dans le jeu, vous écrivez librement et le maître du jeu improvise.</p>
+      <p class="table-note" id="demo-rule">Pick a move for this demo. In TRACE you write your own actions.</p>
+      <div class="table-choices" id="choices" role="group" aria-describedby="demo-rule"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="jeu" data-section>
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>What do you do?</h2>
+    <p class="section-lede">From a playtest of Les Voix sous le plancher, translated from French. In Kéravel, Maud has asked you to fix the shelter door before the storm.</p>
+    <div class="exchange">
+      <blockquote><strong>Player input</strong>I examine the shelter door at the top of the stairs. If the latch is just stuck, I’ll use my toolkit to free it, then check whether the door holds against the wind.</blockquote>
+      <blockquote><strong>GM response · excerpt</strong>You free it with your toolkit and get it sliding again. You shut the door. This time it holds against the wind. You still have your toolkit.</blockquote>
+    </div>
+    <div class="features">
+      <article class="card reveal" data-spot>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24l3.5-1L24 8.5 21.5 6 7 20.5 6 24zM19 8.5l2.5 2.5M6 27h20"/></svg>
+        <h3>Set the tone</h3>
+        <p>Add a detail while the GM is responding. Relaxed mode leaves more room for improvisation. Strict mode sticks to what you actually own.</p>
+      </article>
+      <article class="card reveal" data-spot>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10.5 6v12L16 28 5.5 22V10L16 4zM16 4v8m0 0l10.5-2M16 12L5.5 10M16 12l-5 9m5-9l5 9m-10 0h10m-10 0l-5.5 1m15.5-1l5.5 1M11 21l5 7 5-7"/></svg>
+        <h3>See the rolls</h3>
+        <p>The engine tracks rolls, injuries and gear. In tactical 5e, use the grid to measure distances and find cover.</p>
+      </article>
+      <article class="card reveal" data-spot>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h15a3 3 0 013 3v19H10a3 3 0 01-3-3V5zm0 19a3 3 0 013-3h15M12 10h8m-8 4h6"/></svg>
+        <h3>Pick up the thread</h3>
+        <p>Your atlas connects places you’ve discovered. The journal tracks commitments and links them to the story behind them.</p>
+      </article>
+      <article class="card reveal" data-spot>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v18H5V7zm0 14l6.5-6.5 5 5 3.5-3.5L27 23M20.5 12.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+        <h3>Familiar faces</h3>
+        <p>With Codex, your portrait serves as a reference for illustrations of encounters and key moments in the story.</p>
+      </article>
+      <article class="card reveal" data-spot>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 13H4V8m0 5c2.5-4.5 7-7 12-7 6.5 0 12 5 12 11s-5.5 11-12 11c-4.5 0-8.5-2.5-10.5-6"/></svg>
+        <h3>A second take</h3>
+        <p>Replace your last move or privately ask the GM to correct a mistake. Review the passages it cites before accepting.</p>
+      </article>
+      <article class="card reveal" data-spot>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M7 9h18M7 9l-4 8a4 4 0 008 0L7 9zm18 0l-4 8a4 4 0 008 0l-4-8zM11 27h10"/></svg>
+        <h3>More than one ending</h3>
+        <p>New games of Les Voix sous le plancher and Séraphin each offer three endings. After the epilogue, keep playing or revisit your last decision.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -177,47 +216,63 @@
 <!-- ───────────── Mondes ───────────── -->
 <section class="section" id="mondes" data-section>
   <div class="wrap">
-    <p class="kicker reveal">Mondes</p>
-    <h2 class="reveal">Votre monde, ou trois campagnes</h2>
-    <p class="section-lede reveal">Décrivez une idée, ou composez votre monde étape par étape&nbsp;: genre, époque, merveilleux, ton. Le MJ en tire une présentation de l'univers et une quête épique. Trois campagnes écrites attendent aussi, chacune avec son ton, ses lieux et ses personnages.</p>
+    <p class="kicker reveal">Worlds</p>
+    <h2 class="reveal">Three campaigns or a world of your own</h2>
+    <p class="section-lede reveal">Start a custom adventure in any of eight languages, including English. The three written campaigns keep their original French text. <a href="#langues">See languages</a></p>
   </div>
 
   <div class="worlds reveal" id="worlds">
-    <article class="world is-open" tabindex="0" style="--img:url('assets/img/keravel.webp');--pos:62% 50%">
+    <article class="world" style="--img:url('assets/img/keravel.webp');--pos:62% 50%">
       <div class="world-body">
-        <p class="world-tag">Horreur côtière · novembre 1926</p>
+        <p class="world-tag">Coastal horror · November 1926</p>
         <h3>Les Voix sous le plancher</h3>
-        <p class="world-text">Une lettre signée de votre sœur, enterrée douze ans plus tôt, vous ramène à Kéravel. Dans ce village breton bientôt isolé par la marée, quelqu'un a rallumé la maison familiale.</p>
-        <p class="world-hook">«&nbsp;Une lampe éclaire la console ; une autre lueur vient du palier. Personne n'est visible.&nbsp;»</p>
+            <p class="world-pitch">A letter from your late sister brings you back to Kéravel before the tide turns.</p>
+            <details>
+              <summary>Read an excerpt</summary>
+              <p class="world-text">You buried your sister twelve years ago. Now a letter bearing her signature has brought you home to Brittany. The tide is about to cut off the village. Someone has lit the lamps in the family house.</p>
+              <p class="world-hook">“A lamp lights the hall table. Another glow comes from the landing. No one is in sight.”</p>
+            </details>
       </div>
     </article>
-    <article class="world" tabindex="0" style="--img:url('assets/img/sector-7.webp');--pos:35% 50%">
+    <article class="world" style="--img:url('assets/img/sector-7.webp');--pos:35% 50%">
       <div class="world-body">
-        <p class="world-tag">Post-apocalypse · cyberpunk mystique</p>
+        <p class="world-tag">Post-apocalyptic · Mystic cyberpunk</p>
         <h3>Projet Séraphin&nbsp;: le Kill Switch</h3>
-        <p class="world-text">Un monde divisé entre cités corporatistes et communautés dirigées par des IA. Vous êtes ferrailleur du Secteur 7, et porteur accidentel de la Clé.</p>
-        <p class="world-hook">«&nbsp;Le réveil grésille dans votre planque. Vous avez faim et trois crédits.&nbsp;»</p>
+            <p class="world-pitch">You’re a scrapper in Sector 7 who ends up with the Key by accident.</p>
+            <details>
+              <summary>Read an excerpt</summary>
+              <p class="world-text">Corporate cities and communities run by AI have carved up the world. You make a living from scrap. Now you carry the Key.</p>
+              <p class="world-hook">“The alarm crackles in your hideout. You’re hungry. You have three credits.”</p>
+            </details>
       </div>
     </article>
-    <article class="world" tabindex="0" style="--img:url('assets/img/paradise.webp');--pos:63% 50%">
+    <article class="world" style="--img:url('assets/img/paradise.webp');--pos:63% 50%">
       <div class="world-body">
-        <p class="world-tag">Cyberpunk · mercenaires · satire</p>
+        <p class="world-tag">Cyberpunk · Mercenaries · Satire</p>
         <h3>The Hub</h3>
-        <p class="world-text">Paradise s'élève sur des siècles de constructions. Michel, brute à crête punk et bras mécanique d'assaut, n'a qu'un objectif écrit&nbsp;: aller au Hub. Ensuite, la ville et les choix lui appartiennent.</p>
-        <p class="world-hook">«&nbsp;L'odeur de friture se mêle au caoutchouc chaud. À toi de décider de la suite.&nbsp;»</p>
+            <p class="world-pitch">Guide Michel through Paradise to reach the Hub.</p>
+            <details>
+              <summary>Read an excerpt</summary>
+              <p class="world-text">Paradise is built on centuries of buildings. Michel has a mohawk, a mechanical assault arm and one assignment. Reach the Hub. After that, the city is his.</p>
+              <p class="world-hook">“The air smells of fried food and hot rubber. What happens next is up to you.”</p>
+            </details>
       </div>
     </article>
-    <article class="world" tabindex="0" style="--img:url('assets/img/votre-monde.webp');--pos:50% 50%">
+    <article class="world" style="--img:url('assets/img/votre-monde.webp');--pos:50% 50%">
       <div class="world-body">
-        <p class="world-tag">Création libre</p>
-        <h3>Votre monde</h3>
-        <p class="world-text">Décrivez un univers, un personnage et ce qu'il cherche. TRACE écrit une ouverture jouable avec le même moteur, les mêmes règles et le même maître du jeu.</p>
-        <p class="world-hook">«&nbsp;Retrouver l'anneau avant l'arrivée de l'hiver.&nbsp;»</p>
+        <p class="world-tag">Custom adventure</p>
+        <h3>Your world</h3>
+            <p class="world-pitch">Imagine a character and the quest that awaits them.</p>
+            <details>
+              <summary>Read an excerpt</summary>
+              <p class="world-text">Describe a setting, a character and what they want. TRACE writes a playable opening with the same rules, engine and GM.</p>
+              <p class="world-hook">“Find the ring before winter comes.”</p>
+            </details>
       </div>
     </article>
   </div>
 
-  <div class="faces reveal" aria-label="Quelques personnages que vous croiserez">
+  <div class="faces reveal" aria-label="Some of the people you’ll meet">
     <div class="faces-track" id="faces-track">
       <figure><img src="assets/portraits/jeanne.webp" alt="Jeanne" loading="lazy" width="480" height="480"><figcaption>Jeanne <span>Kéravel</span></figcaption></figure>
       <figure><img src="assets/portraits/mara.webp" alt="Mara" loading="lazy" width="480" height="480"><figcaption>Mara <span>Séraphin</span></figcaption></figure>
@@ -239,317 +294,177 @@
 <section class="section section-download" id="telecharger" data-section>
   <div class="download-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker reveal">Télécharger</p>
-    <h2 class="reveal">Télécharger TRACE</h2>
-    <p><a href="https://vlefils.github.io/trace-releases/alpha/terms.html">Conditions de l’alpha</a> · <a href="https://vlefils.github.io/trace-releases/alpha/privacy.html">Confidentialité</a> · <a href="https://vlefils.github.io/trace-releases/alpha/report.html">Signaler un problème</a></p>
-    <p class="section-lede reveal" id="release-line">Choisissez le paquet de votre ordinateur.</p>
-    <p class="notice reveal" id="platform-notice" hidden></p>
-
+    <p class="kicker">Free download</p>
+    <h2>Join the open alpha</h2>
+    <p class="section-lede">For solo play, sign in to ChatGPT directly in TRACE without installing another app. This experimental mode and Claude Code both let you import a portrait. Only Codex generates portraits and scenes.</p>
+    <p class="notice" id="platform-notice" hidden></p>
+    <p class="release"><a href="https://github.com/vlefils/trace-releases/releases/latest" id="release-line">Latest release</a> · <a href="#installer">Installation guide</a></p>
     <div class="downloads">
       <article class="dl-card reveal" data-spot data-system="macos" data-arch="arm64">
-        <p class="dl-badge" hidden>Recommandé pour cet ordinateur</p>
+        <p class="dl-badge" hidden>Recommended for this computer</p>
         <h3>Mac · Apple Silicon</h3>
-        <p class="dl-sub">Puce Apple&nbsp;: M1, M2, M3, M4 et suivantes. macOS 15 ou plus récent.</p>
+        <p class="dl-sub">Apple M1 or newer · macOS 15+</p>
         <a class="btn btn-primary" data-magnetic data-primary data-asset="TRACE-macOS-arm64.dmg" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-macOS-arm64.dmg">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Télécharger le .dmg
+          Download .dmg
         </a>
-        <a class="dl-alt" data-asset="TRACE-macOS-arm64.zip" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-macOS-arm64.zip">ou l'archive .zip</a>
-        <p class="dl-meta" data-meta>Environ 250 Mo</p>
+        <a class="dl-alt" data-asset="TRACE-macOS-arm64.zip" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-macOS-arm64.zip">or get the .zip</a>
+        <p class="dl-meta" data-meta></p>
       </article>
       <article class="dl-card reveal" data-spot data-system="macos" data-arch="x86_64">
-        <p class="dl-badge" hidden>Recommandé pour cet ordinateur</p>
+        <p class="dl-badge" hidden>Recommended for this computer</p>
         <h3>Mac · Intel</h3>
-        <p class="dl-sub">Processeur Intel. macOS 15 ou plus récent.</p>
+        <p class="dl-sub">Intel processor · macOS 15+</p>
         <a class="btn btn-primary" data-magnetic data-primary data-asset="TRACE-macOS-x86_64.dmg" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-macOS-x86_64.dmg">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Télécharger le .dmg
+          Download .dmg
         </a>
-        <a class="dl-alt" data-asset="TRACE-macOS-x86_64.zip" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-macOS-x86_64.zip">ou l'archive .zip</a>
-        <p class="dl-meta" data-meta>Environ 250 Mo</p>
+        <a class="dl-alt" data-asset="TRACE-macOS-x86_64.zip" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-macOS-x86_64.zip">or get the .zip</a>
+        <p class="dl-meta" data-meta></p>
       </article>
       <article class="dl-card reveal" data-spot data-system="windows" data-arch="x86_64">
-        <p class="dl-badge" hidden>Recommandé pour cet ordinateur</p>
+        <p class="dl-badge" hidden>Recommended for this computer</p>
         <h3>Windows</h3>
-        <p class="dl-sub">Windows 10 ou 11, 64 bits.</p>
+        <p class="dl-sub">Windows 10 or 11 · x64</p>
         <a class="btn btn-primary" data-magnetic data-primary data-asset="TRACE-windows-x86_64.zip" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-windows-x86_64.zip">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Télécharger le .zip
+          Download .zip
         </a>
-        <p class="dl-meta" data-meta>Environ 205 Mo</p>
+        <p class="dl-meta" data-meta></p>
       </article>
       <article class="dl-card reveal" data-spot data-system="linux" data-arch="x86_64">
-        <p class="dl-badge" hidden>Recommandé pour cet ordinateur</p>
+        <p class="dl-badge" hidden>Recommended for this computer</p>
         <h3>Linux</h3>
-        <p class="dl-sub">64 bits, glibc 2.35 ou plus récente&nbsp;: Ubuntu 22.04, Debian 12, Fedora récentes.</p>
+        <p class="dl-sub">x86-64 · glibc 2.35 or later</p>
         <a class="btn btn-primary" data-magnetic data-primary data-asset="TRACE-linux-x86_64.tar.gz" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-linux-x86_64.tar.gz">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Télécharger le .tar.gz
+          Download .tar.gz
         </a>
-        <p class="dl-meta" data-meta>Environ 245 Mo</p>
+        <p class="dl-meta" data-meta></p>
       </article>
     </div>
 
-    <div class="needs reveal">
-      <h3>Ce qu'il vous faut</h3>
-      <ul>
-        <li><strong>Un compte compatible avec Codex, Claude Code ou ChatGPT.</strong> Le maître du jeu utilise l’assistant de votre choix.</li>
-        <li><strong>Une connexion Internet</strong> pendant le jeu.</li>
-      </ul>
-      <p>Python et la base des comptes sont inclus. <a href="https://github.com/vlefils/trace-releases/releases/latest">Voir les nouveautés de la dernière version</a></p>
-    </div>
-
-    <div class="assistants reveal">
-      <h3>Quel assistant choisir pour le maître du jeu&nbsp;?</h3>
-      <div class="assistants-grid">
-        <div>
-          <h4>Avec Codex</h4>
-          <p>Le jeu complet&nbsp;: campagnes, création libre, <strong>scènes illustrées et portraits générés</strong>.</p>
-        </div>
-        <div>
-          <h4>Avec Claude Code</h4>
-          <p>Le même jeu, les mêmes règles et les mêmes campagnes, <strong>sans génération de visuels</strong>&nbsp;: ni illustration de scène, ni portrait généré. Vous pouvez toujours importer un portrait.</p>
-        </div>
-      </div>
-      <p><strong>ChatGPT en solo (expérimental)</strong> fonctionne sans installer d’assistant et ne génère pas d’images. Dans le menu Assistant de TRACE, choisissez ChatGPT. Redémarrez les services, puis sélectionnez <strong>Continuer avec ChatGPT</strong> sur l’accueil. Les réponses et les préparations du MJ utilisent votre forfait.</p>
-    </div>
+    <p class="policy"><a href="https://vlefils.github.io/trace-releases/alpha/terms.en.html">Alpha terms</a> · <a href="https://vlefils.github.io/trace-releases/alpha/privacy.en.html">Privacy</a> · <a href="https://github.com/vlefils/trace-releases/releases">All releases</a></p>
   </div>
 </section>
 
-<!-- ───────────── Installer ───────────── -->
 <section class="section" id="installer" data-section>
-  <div class="wrap">
-    <p class="kicker reveal">Installer</p>
-    <h2 class="reveal">Un parcours par système</h2>
-    <p class="section-lede reveal">Choisissez votre ordinateur. Le plus simple&nbsp;: installez Codex, donnez-lui le prompt, et il s'occupe du reste. Aucune ligne de commande à taper.</p>
-
-    <div class="tabs reveal" id="install-tabs">
-      <div class="tablist" role="tablist" aria-label="Système de l'ordinateur">
+  <div class="wrap wrap-narrow">
+    <p class="kicker">Setup</p>
+    <h2>Your first game</h2>
+    <div class="tabs" id="install-tabs">
+      <div class="tablist" role="tablist" aria-label="Operating system">
         <button type="button" role="tab" id="tab-macos" aria-controls="panel-macos" aria-selected="true">macOS</button>
-        <button type="button" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" tabindex="-1">Windows</button>
-        <button type="button" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1">Linux</button>
+        <button type="button" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false">Windows</button>
+        <button type="button" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false">Linux</button>
       </div>
-
-      <div class="tabpanel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos">
-        <p class="journey-lede">Pour macOS 15 ou plus récent. Le jeu s'ouvre dans sa propre fenêtre.</p>
-        <ol class="steps">
-          <li>
-            <h3>Choisissez votre assistant</h3>
-            <p>Si vous choisissez ChatGPT en solo, installez directement TRACE. Pour les illustrations, téléchargez l’application Codex, ouvrez-la et connectez-vous avec votre compte ChatGPT.</p>
-            <p class="step-buttons"><a class="btn btn-primary btn-small" href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5m0-5-8 8M11 6H6v12h12v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Télécharger Codex</a></p>
-            <p class="step-note">Vous préférez Claude Code&nbsp;? Suivez sa <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">page d'installation</a>. Avec lui, TRACE ne génère ni illustrations ni portraits&nbsp;; le reste du jeu est identique.</p>
-          </li>
-          <li>
-            <h3>Donnez ce prompt à Codex</h3>
-            <p>Copiez ce message dans Codex sur votre Mac pour installer TRACE ou mettre à jour votre version.</p>
-            <pre class="code code-prompt"><code data-prompt>Installe TRACE sur ce Mac en suivant les instructions macOS de la dernière version officielle https://github.com/vlefils/trace-releases/releases/latest
-
-Si TRACE est déjà installé, mets-le à jour en conservant mes comptes et mes parties. Utilise mon Codex déjà installé et vérifie que TRACE démarre. Si je dois autoriser l’ouverture de l’app ou me connecter, guide-moi.</code><button type="button" class="copy" data-copy>Copier le prompt</button></pre>
-          </li>
-          <li>
-            <h3>Créez votre compte local et jouez</h3>
-            <p>TRACE vérifie que l'assistant répond, puis ouvre sa fenêtre. Créez un compte dans l'interface&nbsp;: il n'existe que sur votre Mac. Le menu <strong>TRACE → Assistant</strong> permet de choisir votre assistant. Vos parties sont dans <code>~/Library/Application Support/TRACE/</code>.</p>
-          </li>
-        </ol>
-        <details class="agent">
-          <summary>Installer à la main, sans agent</summary>
-          <ol class="steps steps-manual">
-            <li>
-              <h3>Ayez Codex ou Claude Code, connecté</h3>
-              <p>L'application Codex suffit. Si vous préférez la ligne de commande, dans le Terminal, pour Codex CLI puis pour Claude Code&nbsp;:</p>
-              <pre class="code"><code>npm install -g @openai/codex
-codex login</code><button type="button" class="copy" data-copy>Copier</button></pre>
-              <pre class="code"><code>curl -fsSL https://claude.ai/install.sh | bash
-claude auth login</code><button type="button" class="copy" data-copy>Copier</button></pre>
-            </li>
-            <li>
-              <h3>Téléchargez TRACE pour votre Mac</h3>
-              <p>Pour connaître votre processeur&nbsp;: menu Pomme, puis «&nbsp;À propos de ce Mac&nbsp;». «&nbsp;Puce Apple&nbsp;» correspond à Apple Silicon.</p>
-              <p class="step-buttons"><a class="btn btn-primary btn-small" data-asset="TRACE-macOS-arm64.dmg" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-macOS-arm64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Apple Silicon (.dmg)</a><a class="btn btn-primary btn-small" data-asset="TRACE-macOS-x86_64.dmg" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-macOS-x86_64.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Intel (.dmg)</a></p>
-              <p class="step-or">Ouvrez le fichier <code>.dmg</code>, puis glissez <strong>TRACE</strong> dans le dossier Applications.</p>
-            </li>
-            <li>
-              <h3>Autorisez le premier lancement</h3>
-              <p>L'application n'est pas encore notarisée par Apple, donc macOS la bloque à la première ouverture. Ouvrez <strong>Réglages Système → Confidentialité et sécurité</strong>, puis cliquez sur «&nbsp;Ouvrir quand même&nbsp;». Vous pouvez aussi lever le blocage dans le Terminal, pour cette application seulement&nbsp;:</p>
-              <pre class="code"><code>xattr -dr com.apple.quarantine /Applications/TRACE.app</code><button type="button" class="copy" data-copy>Copier</button></pre>
-            </li>
-          </ol>
-        </details>
-      </div>
-
-      <div class="tabpanel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows">
-        <p class="journey-lede">Pour Windows 10 ou 11, 64 bits. TRACE s'ouvre dans sa propre fenêtre.</p>
-        <ol class="steps">
-          <li>
-            <h3>Choisissez votre assistant</h3>
-            <p>Si vous choisissez ChatGPT en solo, installez directement TRACE. Pour les illustrations, téléchargez l’application Codex, ouvrez-la et connectez-vous avec votre compte ChatGPT.</p>
-            <p class="step-buttons"><a class="btn btn-primary btn-small" href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5m0-5-8 8M11 6H6v12h12v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Télécharger Codex</a></p>
-            <p class="step-note">Vous préférez Claude Code&nbsp;? Suivez sa <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">page d'installation</a>. Avec lui, TRACE ne génère ni illustrations ni portraits&nbsp;; le reste du jeu est identique.</p>
-          </li>
-          <li>
-            <h3>Donnez ce prompt à Codex</h3>
-            <p>Copiez ce texte et collez-le dans Codex, sur le PC où vous voulez jouer. Il télécharge TRACE, l'installe et le lance, et s'arrête dès qu'une étape demande une action de votre part.</p>
-            <pre class="code code-prompt"><code data-prompt>Installe le jeu TRACE sur ce PC Windows, avec PowerShell. Procède étape par étape et arrête-toi pour me demander dès qu'une étape exige une action de ma part. Ne saisis jamais de mot de passe ni de code à ma place.
-
-1. Vérifie que Windows est en version 10 ou 11, en 64 bits. Sinon, arrête-toi et dis-le-moi.
-
-2. TRACE fait vivre son maître du jeu avec l'assistant de cet ordinateur. Si tu es Codex, l'application dans laquelle je te parle suffit : TRACE trouve sa commande tout seul, n'installe rien de plus. Si tu es Claude Code, vérifie claude --version et claude auth status ; si je ne suis pas connecté, demande-moi de lancer moi-même claude auth login, et préviens-moi qu'avec Claude Code le jeu ne génère ni illustrations ni portraits.
-
-3. Télécharge le paquet dans mon dossier Téléchargements :
-   Invoke-WebRequest -Uri https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-windows-x86_64.zip -OutFile "$env:USERPROFILE\Downloads\TRACE-windows-x86_64.zip"
-
-4. Extrais l'archive dans mon dossier Documents avec Expand-Archive : elle crée Documents\TRACE. Si ce dossier existe déjà, vérifie que TRACE est fermé avant de le remplacer. Ne touche jamais à %LOCALAPPDATA%\TRACE : ce dossier contient mes parties et mes comptes.
-
-5. Lance Documents\TRACE\TRACE.exe. La fenêtre de TRACE s'ouvre et prépare la table ; quand son bouton Jouer s'allume, la partie s'ouvre dans sa propre fenêtre. Si Windows affiche « Windows a protégé votre ordinateur », demande-moi de cliquer moi-même sur « Informations complémentaires », puis « Exécuter quand même ». Ne désactive aucune protection de Windows.
-
-6. Vérifie que le jeu démarre. Si TRACE dit qu'il ne trouve pas l'assistant, cherche l'exécutable codex ou claude sur ce PC et donne-moi son chemin : je le choisirai avec le bouton Assistant de la fenêtre TRACE. En cas d'autre échec, montre-moi la fin de %LOCALAPPDATA%\TRACE\logs\desktop.log.
-
-Termine en me disant ce qui a été installé, où, avec quel assistant, et ce qu'il me reste à faire : créer un compte local dans l'interface de TRACE.</code><button type="button" class="copy" data-copy>Copier le prompt</button></pre>
-          </li>
-          <li>
-            <h3>Créez votre compte local et jouez</h3>
-            <p>Au premier lancement, TRACE propose un raccourci sur le Bureau et dans le menu Démarrer. Il vérifie ensuite que l'assistant répond et prépare la table, puis son bouton <strong>Jouer</strong> ouvre la partie dans sa propre fenêtre&nbsp;; <code>F11</code> la passe en plein écran. Fermer la partie ramène à la fenêtre TRACE&nbsp;: son bouton <strong>Assistant</strong> permet de choisir votre assistant, et la quitter arrête le jeu. Créez un compte dans l'interface&nbsp;: il n'existe que sur votre PC. Vos parties sont dans <code>%LOCALAPPDATA%\TRACE\</code>.</p>
-          </li>
-        </ol>
-        <details class="agent">
-          <summary>Installer à la main, sans agent</summary>
-          <ol class="steps steps-manual">
-            <li>
-              <h3>Ayez Codex ou Claude Code, connecté</h3>
-              <p>L'application Codex suffit. Si vous préférez la ligne de commande, dans PowerShell, pour Codex CLI puis pour Claude Code&nbsp;:</p>
-              <pre class="code"><code>npm install -g @openai/codex
-codex login</code><button type="button" class="copy" data-copy>Copier</button></pre>
-              <pre class="code"><code>irm https://claude.ai/install.ps1 | iex
-claude auth login</code><button type="button" class="copy" data-copy>Copier</button></pre>
-            </li>
-            <li>
-              <h3>Téléchargez et extrayez TRACE</h3>
-              <p class="step-buttons"><a class="btn btn-primary btn-small" data-asset="TRACE-windows-x86_64.zip" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-windows-x86_64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>TRACE pour Windows (.zip)</a></p>
-              <p class="step-or">Faites un clic droit sur l'archive, puis «&nbsp;Extraire tout&nbsp;», vers un dossier à vous comme <strong>Documents</strong>. Évitez «&nbsp;Program Files&nbsp;»&nbsp;: TRACE n'a pas besoin de droits d'administrateur.</p>
-            </li>
-            <li>
-              <h3>Lancez TRACE.exe</h3>
-              <p>Ouvrez le dossier <strong>TRACE</strong> extrait et lancez <code>TRACE.exe</code>. L'application n'est pas signée&nbsp;: si «&nbsp;Windows a protégé votre ordinateur&nbsp;» s'affiche, choisissez «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;».</p>
-            </li>
-          </ol>
-        </details>
-      </div>
-
-      <div class="tabpanel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux">
-        <p class="journey-lede">Pour Linux 64 bits avec glibc 2.35 ou plus récente&nbsp;: Ubuntu 22.04, Debian 12, Fedora récentes. Le jeu s'ouvre dans votre navigateur.</p>
-        <ol class="steps">
-          <li>
-            <h3>Choisissez votre assistant</h3>
-            <p>Pour jouer en solo avec ChatGPT, passez directement à l’installation de TRACE. Pour jouer avec les illustrations de Codex, téléchargez l'application Codex sur son site, ouvrez-la et connectez-vous avec votre compte ChatGPT. Sur Linux, l'agent installera aussi la commande dont TRACE a besoin.</p>
-            <p class="step-buttons"><a class="btn btn-primary btn-small" href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5m0-5-8 8M11 6H6v12h12v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Télécharger Codex</a></p>
-            <p class="step-note">Vous préférez Claude Code&nbsp;? Suivez sa <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">page d'installation</a>. Avec lui, TRACE ne génère ni illustrations ni portraits&nbsp;; le reste du jeu est identique.</p>
-          </li>
-          <li>
-            <h3>Donnez ce prompt à Codex</h3>
-            <p>Copiez ce texte et collez-le dans Codex, sur l'ordinateur où vous voulez jouer. Il télécharge TRACE, l'installe et le lance, et s'arrête dès qu'une étape demande une action de votre part.</p>
-            <pre class="code code-prompt"><code data-prompt>Installe le jeu TRACE sur cet ordinateur Linux. Procède étape par étape et arrête-toi pour me demander dès qu'une étape exige une action de ma part. Ne saisis jamais de mot de passe ni de code à ma place.
-
-1. Vérifie que le processeur est x86_64 (uname -m) et que la glibc est en version 2.35 ou plus (ldd --version). Sinon, arrête-toi et dis-le-moi.
-
-2. TRACE fait vivre son maître du jeu avec l'assistant de cet ordinateur, par sa commande : vérifie codex --version et codex login status, ou claude --version et claude auth status. Si aucune commande ne répond, installe avec mon accord celle de l'assistant que j'utilise. Si je ne suis pas connecté, demande-moi de lancer moi-même codex login ou claude auth login. Préviens-moi qu'avec Claude Code le jeu ne génère ni illustrations ni portraits.
-
-3. Télécharge puis extrais le paquet dans mon dossier personnel :
-   curl -fL -o ~/TRACE-linux-x86_64.tar.gz https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-linux-x86_64.tar.gz
-   tar -xzf ~/TRACE-linux-x86_64.tar.gz -C ~
-   Si ~/TRACE existe déjà, vérifie que TRACE est fermé avant de le remplacer. Ne touche jamais à ~/.local/share/TRACE : ce dossier contient mes parties et mes comptes.
-
-4. Lance ~/TRACE/install.sh pour ajouter TRACE au menu des applications.
-
-5. Lance ~/TRACE/trace. Le jeu s'ouvre dans le navigateur et une petite fenêtre TRACE reste ouverte : c'est normal. Sans environnement graphique, utilise ~/TRACE/trace --headless et donne-moi l'adresse affichée.
-
-6. Vérifie que le jeu démarre. En cas d'échec, montre-moi la fin de ~/.local/share/TRACE/logs/desktop.log.
-
-Termine en me disant ce qui a été installé, où, avec quel assistant, et ce qu'il me reste à faire : créer un compte local dans l'interface de TRACE.</code><button type="button" class="copy" data-copy>Copier le prompt</button></pre>
-          </li>
-          <li>
-            <h3>Créez votre compte local et jouez</h3>
-            <p>TRACE vérifie que l'assistant répond, puis ouvre le jeu dans votre navigateur. Une petite fenêtre TRACE reste ouverte&nbsp;: son bouton <strong>Assistant…</strong> permet de choisir votre assistant, et la fermer arrête le jeu. Créez un compte dans l'interface&nbsp;: il n'existe que sur votre ordinateur. Vos parties sont dans <code>~/.local/share/TRACE/</code>.</p>
-          </li>
-        </ol>
-        <details class="agent">
-          <summary>Installer à la main, sans agent</summary>
-          <ol class="steps steps-manual">
-            <li>
-              <h3>Ayez la commande codex ou claude, connectée</h3>
-              <p>Sur Linux, TRACE passe par la commande de l'assistant. Dans un terminal, pour Codex CLI puis pour Claude Code&nbsp;:</p>
-              <pre class="code"><code>npm install -g @openai/codex
-codex login</code><button type="button" class="copy" data-copy>Copier</button></pre>
-              <pre class="code"><code>curl -fsSL https://claude.ai/install.sh | bash
-claude auth login</code><button type="button" class="copy" data-copy>Copier</button></pre>
-            </li>
-            <li>
-              <h3>Téléchargez et extrayez TRACE</h3>
-              <p>Dans un terminal, depuis votre dossier personnel&nbsp;:</p>
-              <pre class="code"><code>curl -fL -O https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-linux-x86_64.tar.gz
-tar -xzf TRACE-linux-x86_64.tar.gz</code><button type="button" class="copy" data-copy>Copier</button></pre>
-              <p class="step-buttons"><a class="btn btn-primary btn-small" data-asset="TRACE-linux-x86_64.tar.gz" href="https://github.com/vlefils/trace-releases/releases/latest/download/TRACE-linux-x86_64.tar.gz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ou télécharger le .tar.gz</a></p>
-            </li>
-            <li>
-              <h3>Lancez TRACE</h3>
-              <p>Démarrez le jeu depuis le dossier extrait. La seconde commande, facultative, l'ajoute au menu des applications.</p>
-              <pre class="code"><code>./TRACE/trace
-./TRACE/install.sh</code><button type="button" class="copy" data-copy>Copier</button></pre>
-              <p class="step-note">Sans environnement graphique, <code>./TRACE/trace --headless</code> affiche l'adresse à ouvrir.</p>
-            </li>
-          </ol>
-        </details>
-      </div>
+      <ol class="steps">
+        <li>
+          <h3>Choose your assistant</h3>
+          <p>Using <strong>ChatGPT</strong> directly? Go straight to step 2. Otherwise, sign in on this computer using the <a href="https://learn.chatgpt.com/docs/app">Codex app</a>, <a href="https://learn.chatgpt.com/docs/developer-commands?surface=cli">Codex CLI</a> or <a href="https://code.claude.com/docs/en/setup">Claude Code</a>.</p>
+        </li>
+        <li>
+          <h3>Install TRACE</h3>
+          <p>Follow the steps below. If you use Codex or Claude Code, you can paste the installation prompt into that assistant instead.</p>
+          <div class="tabpanel" role="tabpanel" tabindex="0" id="panel-macos" aria-labelledby="tab-macos">
+            <p>On macOS 15 or later, check your chip in the Apple menu → About This Mac. Open the matching Apple Silicon or Intel DMG and drag <code>TRACE.app</code> to Applications. <a href="#telecharger">View downloads</a></p>
+            <div class="prompt">
+              <button type="button" class="btn btn-ghost btn-small" data-copy>Copy prompt</button>
+              <details>
+                <summary>Read the guided installation prompt</summary>
+                <pre><code data-prompt>Install TRACE on this computer (macOS) from the latest official release at https://github.com/vlefils/trace-releases/releases/latest. Check OS and CPU compatibility, then follow the release instructions. Check that my assistant is available and TRACE starts. Preserve my accounts and saves. Ask before replacing an installation. Leave sign-ins and permission requests to me. Keep all system protections enabled.</code></pre>
+              </details>
+            </div>
+          </div>
+          <div class="tabpanel" role="tabpanel" tabindex="0" id="panel-windows" aria-labelledby="tab-windows">
+            <p>On Windows 10 or 11 x64, extract the ZIP to a writable folder and run <code>TRACE.exe</code>. The game window uses WebView2. <a href="#telecharger">View downloads</a></p>
+            <div class="prompt">
+              <button type="button" class="btn btn-ghost btn-small" data-copy>Copy prompt</button>
+              <details>
+                <summary>Read the guided installation prompt</summary>
+                <pre><code data-prompt>Install TRACE on this computer (Windows) from the latest official release at https://github.com/vlefils/trace-releases/releases/latest. Check OS and CPU compatibility, then follow the release instructions. Check that my assistant is available and TRACE starts. Preserve my accounts and saves. Ask before replacing an installation. Leave sign-ins and permission requests to me. Keep all system protections enabled.</code></pre>
+              </details>
+            </div>
+          </div>
+          <div class="tabpanel" role="tabpanel" tabindex="0" id="panel-linux" aria-labelledby="tab-linux">
+            <p>On x86-64 Linux with glibc 2.35 or later, extract the archive in your home directory and run <code>~/TRACE/trace</code>. The game opens in your browser. Run <code>~/TRACE/install.sh</code> for an optional menu shortcut. <a href="#telecharger">View downloads</a></p>
+            <div class="prompt">
+              <button type="button" class="btn btn-ghost btn-small" data-copy>Copy prompt</button>
+              <details>
+                <summary>Read the guided installation prompt</summary>
+                <pre><code data-prompt>Install TRACE on this computer (Linux) from the latest official release at https://github.com/vlefils/trace-releases/releases/latest. Check OS and CPU compatibility, then follow the release instructions. Check that my assistant is available and TRACE starts. Preserve my accounts and saves. Ask before replacing an installation. Leave sign-ins and permission requests to me. Keep all system protections enabled.</code></pre>
+              </details>
+            </div>
+          </div>
+        </li>
+        <li>
+          <h3>Open TRACE and create a local account</h3>
+          <p>For direct ChatGPT sign-in, open <strong>Assistant</strong> in the launcher (TRACE menu on Mac), select <strong>ChatGPT</strong> and restart the services.</p>
+          <p>Sign in to TRACE, read the alpha terms and choose whether to share usage statistics. If you chose ChatGPT, allow the GM to prepare in the background on the home screen, then select <strong>Continue with ChatGPT</strong> and confirm in your browser.</p>
+          <p>Pick a campaign or create your own world. For a story in English, select English in Settings before creating a custom adventure.</p>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
-
-<!-- ───────────── Questions ───────────── -->
 <section class="section" id="faq" data-section>
   <div class="wrap wrap-narrow">
-    <p class="kicker reveal">Questions</p>
-    <h2 class="reveal">Avant de vous lancer</h2>
-    <div class="faq reveal">
+    <p class="kicker">Questions and feedback</p>
+    <h2>Before you play</h2>
+    <div class="faq">
       <details>
-        <summary>TRACE est-il payant ?</summary>
-        <p>L'application ne demande ni abonnement ni paiement. Le maître du jeu utilise votre propre compte Codex ou Claude&nbsp;: ses capacités et ses quotas s'appliquent.</p>
+        <summary>Is TRACE free?</summary>
+        <p>The alpha is free. The GM uses your own assistant account. Your provider’s pricing and usage limits apply. You need internet to play.</p>
       </details>
       <details>
-        <summary>Puis-je changer d’assistant sans perdre mes parties&nbsp;?</summary>
-        <p>Oui, vous conservez vos parties. Seul Codex génère les illustrations et les portraits. La connexion directe à ChatGPT est expérimentale et réservée au solo. Il faut se reconnecter après chaque redémarrage.</p>
+        <summary>What does signing in directly with ChatGPT involve?</summary>
+        <p>This experimental mode is for local solo play only. TRACE sends your actions and game context to OpenAI. Both GM replies and background preparation count toward your plan’s usage limits. You’ll need to sign in again after restarting TRACE.</p>
+      </details>
+      <details id="langues">
+        <summary>Which languages are supported?</summary>
+        <p>The interface and new custom adventures support French, English, Spanish, German, Brazilian Portuguese, Russian, Simplified Chinese and Japanese. Choose your language in Settings before creating a world. Written campaigns and saved games keep their original language.</p>
       </details>
       <details>
-        <summary>Peut-on jouer hors ligne ?</summary>
-        <p>Non. L'application s'installe sans dépendance, mais le maître du jeu est un modèle en ligne. Il faut une connexion pendant la partie.</p>
+        <summary>Can I play with friends?</summary>
+        <p>This desktop download runs locally for solo play. Invitations require a table hosted on a server that everyone can reach. The desktop app does not publish your table online.</p>
       </details>
       <details>
-        <summary>Où sont enregistrées mes parties ?</summary>
-        <p>Sur votre ordinateur&nbsp;: <code>~/Library/Application Support/TRACE/</code> sur Mac, <code>%LOCALAPPDATA%\TRACE\</code> sur Windows, <code>~/.local/share/TRACE/</code> sur Linux. Ce dossier contient les comptes, les parties, les notes du maître du jeu et les illustrations. Remplacer l'application par une version plus récente ne le modifie pas.</p>
+        <summary>Where are my saves?</summary>
+        <p>Accounts, games and artwork are stored on your computer. The GM sends the context it needs to your online assistant.<br>Windows · <code>%LOCALAPPDATA%&#92;TRACE&#92;</code><br>macOS · <code>~/Library/Application Support/TRACE/</code><br>Linux · <code>~/.local/share/TRACE/</code></p>
       </details>
       <details>
-        <summary>Mon système refuse d'ouvrir l'application</summary>
-        <p>C'est attendu au premier lancement&nbsp;: l'application n'est ni notarisée par Apple ni signée pour Windows. Sur Mac, passez par <strong>Réglages Système → Confidentialité et sécurité → Ouvrir quand même</strong>. Sur Windows, choisissez «&nbsp;Informations complémentaires&nbsp;» puis «&nbsp;Exécuter quand même&nbsp;».</p>
+        <summary>How do I update TRACE?</summary>
+        <p>The launcher offers new versions. Back up your game data first. To update manually, close TRACE and replace only the application.</p>
       </details>
       <details>
-        <summary>TRACE ne trouve pas mon assistant</summary>
-        <p>Sur Mac, ouvrez le menu <strong>TRACE → Assistant</strong>&nbsp;; sur Windows, le bouton <strong>Assistant</strong> de la fenêtre TRACE&nbsp;; sur Linux, son bouton <strong>Assistant…</strong>. Vous pouvez y choisir Codex ou Claude Code et indiquer l'emplacement de la commande. Vérifiez aussi que vous êtes connecté dans l'application Codex, ou que <code>claude auth status</code> vous montre connecté.</p>
+        <summary>My system blocks TRACE at launch</summary>
+        <p>The alpha is unsigned on Windows and not notarized by Apple. Check the file against the official release page. If in doubt, stop and contact support.</p>
+      </details>
+      <details>
+        <summary>TRACE can’t find Codex or Claude Code</summary>
+        <p>Check that you’re signed in to Codex or Claude Code. Open Assistant in the launcher (TRACE menu on Mac), select the command path if needed and restart the services.</p>
+      </details>
+      <details>
+        <summary>The GM made a mistake or stopped responding</summary>
+        <p>Resume an interrupted reply from the story. For a mistake, ask the GM for a correction in a private conversation. If the problem persists, review your bug report and choose what to attach before sending.</p>
       </details>
     </div>
+    <p class="support">Trouble with the alpha? <a href="https://vlefils.github.io/trace-releases/alpha/report.html?lang=en">Report a problem</a></p>
   </div>
 </section>
-
 </main>
-
 <footer class="footer">
   <div class="wrap footer-row">
-    <a class="brand" href="#top" aria-label="TRACE, haut de page">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 18h40M32 18v32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-      <span>TRACE</span>
-    </a>
-    <p>Un jeu de rôle solo, conduit par un maître du jeu qui improvise.</p>
-    <a class="footer-link" href="https://github.com/vlefils/trace-releases/releases">Toutes les versions</a>
+  <a class="brand" href="#top" aria-label="TRACE, back to top">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 18h40M32 18v32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+    <span>TRACE</span>
+  </a>
+    <a href="https://vlefils.github.io/trace-releases/alpha/terms.en.html">Terms</a>
+    <a href="https://vlefils.github.io/trace-releases/alpha/privacy.en.html">Privacy</a>
+    <a href="https://vlefils.github.io/trace-releases/alpha/report.html?lang=en">Support</a>
+    <a href="https://github.com/vlefils/trace-releases/releases">All releases</a>
   </div>
 </footer>
-
 <script src="app.js" defer></script>
 </body>
 </html>

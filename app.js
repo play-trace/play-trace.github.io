@@ -3,18 +3,71 @@
   "use strict";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let calm = motion.matches;
+  motion.addEventListener("change", () => { calm = motion.matches; });
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const safely = (name, start) => {
     const report = error => console.warn(`[trace] ${name}`, error);
     try { const result = start(); if (result && result.catch) result.catch(report); } catch (error) { report(error); }
   };
 
+  const en = document.documentElement.lang === "en";
+  const t = (fr, english) => en ? english : fr;
+
+  safely("languages", () => {
+    const links = $$(".languages a");
+    const sync = () => {
+      for (const link of links) link.hash = location.hash;
+      if (location.hash === "#langues") $("#langues").open = true;
+    };
+    sync();
+    addEventListener("hashchange", sync);
+    $('a[href="#langues"]').addEventListener("click", () => { $("#langues").open = true; });
+  });
+
+  // Plain links still open the files if JavaScript is unavailable.
+  safely("gallery", () => {
+    const items = $$(".gallery-list a");
+    const video = $(".screen video"), zoom = $(".zoom"), caption = $(".caption");
+    const dialog = $(".showcase dialog"), intro = caption.textContent;
+    for (const link of items) {
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        const film = !link.dataset.caption;
+        for (const item of items) item.removeAttribute("aria-current");
+        link.setAttribute("aria-current", "true");
+        video.hidden = !film;
+        zoom.hidden = film;
+        caption.textContent = link.dataset.caption || intro;
+        if (film) {
+          video.play().catch(() => video.focus());
+        } else {
+          video.pause();
+          zoom.href = link.href;
+          const image = $("img", zoom);
+          image.alt = link.dataset.caption;
+          image.src = link.href;
+        }
+      });
+    }
+    zoom.addEventListener("click", event => {
+      if (!dialog.showModal || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      const image = $("img", dialog);
+      image.src = zoom.href;
+      image.alt = caption.textContent;
+      dialog.showModal();
+    });
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  });
+
   /* ── Défilement : barre, rail latéral, barre du haut ── */
   safely("scroll", () => {
     const bar = $("#progress-bar"), fill = $("#rail-fill"), topbar = $("#topbar");
     const sections = $$("[data-section]");
-    const links = new Map($$(".rail a").map(link => [link.dataset.rail, link]));
+    const links = new Map($$(".rail [data-rail]").map(link => [link.dataset.rail, link]));
     let queued = false;
     const update = () => {
       queued = false;
@@ -44,6 +97,7 @@
 
   /* ── Apparition au défilement, avec décalage entre voisins ── */
   safely("reveal", () => {
+    document.documentElement.classList.add("js");
     for (const group of $$(".features, .downloads, .intro")) {
       $$(":scope > .reveal", group).forEach((item, index) => item.style.setProperty("--d", `${index * 90}ms`));
     }
@@ -53,25 +107,6 @@
       for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("is-in"); observer.unobserve(entry.target); }
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     items.forEach(item => observer.observe(item));
-  });
-
-  /* ── Compteurs ── */
-  safely("counters", () => {
-    const counters = $$("[data-count]");
-    if (calm || !("IntersectionObserver" in window)) return;
-    const run = element => {
-      const target = Number(element.dataset.count), suffix = element.dataset.suffix || "", started = performance.now();
-      const step = now => {
-        const t = Math.min(1, (now - started) / 1300), eased = 1 - Math.pow(1 - t, 3);
-        element.textContent = Math.round(target * eased) + suffix;
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) { run(entry.target); observer.unobserve(entry.target); }
-    }, { threshold: 0.6 });
-    counters.forEach(counter => observer.observe(counter));
   });
 
   /* ── Projecteur sur les cartes et boutons aimantés ── */
@@ -107,21 +142,28 @@
       current = index;
       slides.forEach((slide, i) => slide.classList.toggle("is-on", i === index));
       buttons.forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i === index));
         button.classList.remove("is-on");
         if (i === index) { void button.offsetWidth; button.classList.add("is-on"); }
       });
-      if (renderer) renderer.goTo(index);
+      if (renderer) renderer.goTo(index, calm);
       schedule();
     };
     const schedule = () => {
       clearTimeout(timer);
-      if (calm || !visible || document.hidden) return;
+      const active = !calm && visible && !document.hidden;
+      if (renderer) {
+        renderer.setActive(active);
+        stage.classList.toggle("is-gl", !calm);
+      }
+      if (!active) return;
       timer = setTimeout(() => show((current + 1) % slides.length), HOLD);
     };
     buttons.forEach((button, index) => button.addEventListener("click", () => show(index, true)));
     document.addEventListener("visibilitychange", schedule);
+    motion.addEventListener("change", schedule);
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; if (renderer) renderer.setActive(visible); schedule(); }, { threshold: 0.05 }).observe(hero);
+      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, { threshold: 0.05 }).observe(hero);
     }
     schedule();
     if (calm) return;
@@ -132,7 +174,7 @@
       renderer = createRenderer($("#hero-gl"), slides, hero);
       if (!renderer) return;
       renderer.goTo(current, true);
-      stage.classList.add("is-gl");
+      schedule();
     }).catch(() => { /* Les images restent affichées par le fondu CSS. */ });
   });
 
@@ -273,29 +315,30 @@ void main(){
 
   /* ── Scène jouable ── */
   safely("demo", () => {
+    if (matchMedia("(max-width: 900px)").matches) $(".demo-info").open = false;
     const feed = $("#feed"), choices = $("#choices"), hpValue = $("#hp-value"), hpBar = $("#hp-bar");
     const MAX_HP = 28, intro = feed.innerHTML;
     const state = { profile: "cool", hp: MAX_HP, busy: false, turn: [], hpBefore: MAX_HP };
     const DIE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21L24 3zM24 3v13m0 0l18-2.5M24 16L6 13.5M24 16l-9 16m9-16l9 16m-18 0h18m-18 0L6 34.5M33 32l9 2.5M15 32l9 13 9-13"/></svg>';
     const ACTIONS = [
-      { label: "Je longe le mur dans l’ombre jusqu’à la chapelle.", skill: "Discrétion", bonus: 4, difficulty: 16,
+      { label: t("Je longe le mur dans l’ombre jusqu’à la chapelle.", "I hug the wall, keeping to the shadows until I reach the chapel."), skill: t("Discrétion", "Stealth"), bonus: 4, difficulty: 16,
         outcome: (won, profile) => won
-          ? { text: "Tu te glisses le long du mur, d’une ombre à l’autre. L’arbalétrière ne tourne pas la tête. Dans la chapelle, des bancs renversés font face à un autel fendu ; derrière le chœur, un passage descend." }
+          ? { text: t("Tu te glisses le long du mur, d’une ombre à l’autre. L’arbalétrière ne tourne pas la tête. Dans la chapelle, des bancs renversés font face à un autel fendu ; derrière le chœur, un passage descend.", "You slip along the wall from shadow to shadow. The guard never turns. Inside the chapel, overturned pews face a cracked altar. A passage leads down behind the choir.") }
           : profile === "cool"
-            ? { text: "La cour offre trop peu de couvert : l’arbalétrière t’aperçoit et tire. Le carreau t’entaille l’épaule alors que tu plonges dans la chapelle. Tu perds 3 points de vie, mais tu es à l’intérieur.", damage: 3,
-                hint: "Style cool : l’échec coûte, mais l’histoire avance." }
-            : { text: "La cour offre trop peu de couvert. L’arbalétrière te repère et tourne son arme vers toi. Tu es encore à découvert, à mi-chemin de la chapelle. Que fais-tu ?",
-                hint: "Style strict : un échec vous laisse là où il vous a trouvée." } },
-      { label: "Je lui crie que Grisegueule m’envoie relever la garde.", skill: "Charisme", bonus: 1, difficulty: 16,
+            ? { text: t("La cour offre trop peu de couvert : l’arbalétrière t’aperçoit et tire. Le carreau t’entaille l’épaule alors que tu plonges dans la chapelle. Tu perds 3 points de vie, mais tu es à l’intérieur.", "There’s too little cover. The guard sees you and fires. The bolt grazes your shoulder as you dive into the chapel. You lose 3 hit points, but you’re inside."), damage: 3,
+                hint: t("Style cool : l’échec coûte, mais l’histoire avance.", "Relaxed mode lets the story move forward at a cost.") }
+            : { text: t("La cour offre trop peu de couvert. L’arbalétrière te repère et tourne son arme vers toi. Tu es encore à découvert, à mi-chemin de la chapelle. Que fais-tu ?", "The guard spots you and swings her crossbow around. You’re still out in the open, halfway to the chapel. What do you do?"),
+                hint: t("Style strict : un échec vous laisse là où il vous a trouvée.", "In strict mode a failed roll can leave you exposed.") } },
+      { label: t("Je lui crie que Grisegueule m’envoie relever la garde.", "I shout that Greymuzzle sent me to take over the watch."), skill: t("Charisme", "Charisma"), bonus: 1, difficulty: 16,
         outcome: won => won
-          ? { text: "Elle te dévisage, puis baisse son arbalète. « Si c’est Grisegueule qui t’envoie… Ne traîne pas dans la cour. » Elle retourne à ses chevaux et te laisse passer." }
-          : { text: "Elle plisse les yeux. « Grisegueule n’envoie personne sans mot de passe. » Son arbalète se lève vers toi : te voilà repérée, et elle n’a pas l’air de plaisanter." } },
-      { label: "Je vais chercher ma charrette et mon mulet, laissés derrière le porche.",
+          ? { text: t("Elle te dévisage, puis baisse son arbalète. « Si c’est Grisegueule qui t’envoie… Ne traîne pas dans la cour. » Elle retourne à ses chevaux et te laisse passer.", "She studies you, then lowers her crossbow. “If Greymuzzle sent you… don’t linger in the yard.” She turns back to the horses and lets you through.") }
+          : { text: t("Elle plisse les yeux. « Grisegueule n’envoie personne sans mot de passe. » Son arbalète se lève vers toi : te voilà repérée, et elle n’a pas l’air de plaisanter.", "She narrows her eyes. “Greymuzzle never sends anyone without a password.” She raises her crossbow. You’re in trouble.") } },
+      { label: t("Je vais chercher ma charrette et mon mulet, laissés derrière le porche.", "I go to fetch my cart and mule from behind the gate."),
         outcome: (won, profile) => profile === "cool"
-          ? { text: "Tu ressors par le porche. Ta charrette est là, le mulet attaché à un anneau ; il secoue les oreilles en te reconnaissant. De quoi emmener du monde, ou du butin.",
-              hint: "Style cool : le maître du jeu accorde ce qui sert l’histoire." }
-          : { text: "Derrière le porche, tu ne trouves ni charrette ni mulet. Seulement des ornières dans la boue et le vent qui se lève.",
-              hint: "Style strict : ce que la table ne contient pas n’existe pas." } },
+          ? { text: t("Tu ressors par le porche. Ta charrette est là, le mulet attaché à un anneau ; il secoue les oreilles en te reconnaissant. De quoi emmener du monde, ou du butin.", "Your cart is where you left it. The mule flicks its ears as you approach. Plenty of room for passengers or loot."),
+              hint: t("Style cool : le maître du jeu accorde ce qui sert l’histoire.", "In relaxed mode the GM can accept a new detail that fits the story.") }
+          : { text: t("Derrière le porche, tu ne trouves ni charrette ni mulet. Seulement des ornières dans la boue et le vent qui se lève.", "No cart. No mule. Just ruts in the mud and a rising wind."),
+              hint: t("Style strict : ce que la table ne contient pas n’existe pas.", "Strict mode checks what you actually have.") } },
     ];
 
     const pause = ms => new Promise(resolve => setTimeout(resolve, calm ? 0 : ms));
@@ -322,14 +365,14 @@ void main(){
     };
     const roll = async action => {
       const box = add("div", "roll is-rolling");
-      box.innerHTML = `<span class="die">${DIE}<b>20</b></span><span>${action.skill} : le dé roule…</span>`;
+      box.innerHTML = `<span class="die">${DIE}<b>20</b></span><span>${action.skill} ${t("· le dé roule…", "· rolling…")}</span>`;
       const face = $("b", box), line = box.lastElementChild;
       const until = performance.now() + (calm ? 0 : 950);
       while (performance.now() < until) { face.textContent = 1 + Math.floor(Math.random() * 20); await pause(55); }
       const die = 1 + Math.floor(Math.random() * 20), total = die + action.bonus, won = total >= action.difficulty;
       face.textContent = die;
       box.classList.remove("is-rolling"); box.classList.add("is-done", won ? "is-win" : "is-loss");
-      line.innerHTML = `${action.skill} : ${die} + ${action.bonus} = <strong>${total}</strong> contre ${action.difficulty}<br><strong>${won ? "Réussite" : "Échec"}</strong>`;
+      line.innerHTML = `${action.skill} : ${die} + ${action.bonus} = <strong>${total}</strong> ${t("contre", "vs")} ${action.difficulty}<br><strong>${won ? t("Réussite", "Success") : t("Échec", "Failure")}</strong>`;
       follow();
       await pause(450);
       return won;
@@ -344,11 +387,12 @@ void main(){
     const offerActions = () => { choices.replaceChildren(); ACTIONS.forEach(action => button(action.label, () => play(action))); };
     const offerAfter = () => {
       choices.replaceChildren();
-      button("Corriger cette action", correct, true);
-      button("Rejouer la scène depuis le début", reset, true);
+      button(t("Corriger cette action", "Change this action"), correct, true);
+      button(t("Rejouer la scène depuis le début", "Restart the scene"), reset, true);
     };
     const play = async action => {
       if (state.busy) return;
+      $$("[data-profile]").forEach(item => { item.disabled = true; });
       state.busy = true; state.turn = []; state.hpBefore = state.hp;
       $$("button", choices).forEach(item => { item.disabled = true; });
       add("p", "you", action.label);
@@ -358,17 +402,18 @@ void main(){
       await type(add("p", "gm"), result.text);
       if (result.damage) setHp(Math.max(0, state.hp - result.damage));
       if (result.hint) add("p", "hint", result.hint);
+      $$("[data-profile]").forEach(item => { item.disabled = false; });
       state.busy = false;
       offerAfter();
     };
     const correct = () => {
       if (state.busy || !state.turn.length) return;
       const archive = document.createElement("details"), summary = document.createElement("summary");
-      summary.textContent = "Version remplacée : consulter l’ancien passage";
+      summary.textContent = t("Consulter le passage remplacé", "Read the previous version");
       archive.append(summary, ...state.turn);
       feed.append(archive); state.turn = [];
       setHp(state.hpBefore);
-      add("p", "hint", "Action annulée, ses conséquences aussi. À vous de rejouer.");
+      add("p", "hint", t("Action annulée, ses conséquences aussi. À vous de rejouer.", "Action and consequences undone. Try another move."));
       state.turn = [];
       offerActions(); follow();
     };
@@ -383,21 +428,9 @@ void main(){
     offerActions();
   });
 
-  /* ── Galerie des mondes ── */
-  safely("worlds", () => {
-    const panels = $$(".world");
-    const open = panel => panels.forEach(item => item.classList.toggle("is-open", item === panel));
-    for (const panel of panels) {
-      if (finePointer) panel.addEventListener("pointerenter", () => open(panel));
-      panel.addEventListener("focus", () => open(panel));
-      panel.addEventListener("click", () => open(panel));
-    }
-  });
-
   /* ── Bande de portraits : la liste est doublée pour boucler sans couture ── */
   safely("faces", () => {
     const track = $("#faces-track");
-    if (calm) return;
     for (const figure of $$("figure", track)) {
       const copy = figure.cloneNode(true);
       copy.setAttribute("aria-hidden", "true");
@@ -441,8 +474,11 @@ void main(){
     for (const button of $$("[data-copy]")) {
       const label = button.textContent;
       button.addEventListener("click", async () => {
-        try { await write($("code", button.parentElement).textContent); button.textContent = "Copié"; button.classList.add("is-done"); }
-        catch { button.textContent = "Sélectionnez le texte"; }
+        try { await write($("code", button.parentElement).textContent); button.textContent = t("Copié", "Copied"); button.classList.add("is-done"); }
+        catch {
+          $("details", button.parentElement).open = true;
+          button.textContent = t("Sélectionnez le texte", "Select the text");
+        }
         setTimeout(() => { button.textContent = label; button.classList.remove("is-done"); }, 2200);
       });
     }
@@ -457,7 +493,7 @@ void main(){
     const release = await response.json();
     const assets = new Map((release.assets || []).map(asset => [asset.name, asset]));
     const version = release.tag_name || release.name || "";
-    const date = release.published_at ? new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(release.published_at)) : "";
+    const date = release.published_at ? new Intl.DateTimeFormat(document.documentElement.lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(release.published_at)) : "";
     for (const link of $$("[data-asset]")) {
       const asset = assets.get(link.dataset.asset);
       if (asset && asset.browser_download_url) link.href = asset.browser_download_url;
@@ -465,11 +501,11 @@ void main(){
     for (const card of $$(".dl-card")) {
       const asset = assets.get($("[data-primary]", card).dataset.asset);
       if (!asset) continue;
-      $("[data-meta]", card).textContent = [version && `Version ${version}`, date, `${Math.round(asset.size / 1e6)} Mo`].filter(Boolean).join(" · ");
+      $("[data-meta]", card).textContent = `${Math.round(asset.size / 1e6)} ${t("Mo", "MB")}`;
     }
     if (version) {
-      $("#release-line").textContent = `Version ${version}${date ? `, publiée le ${date}` : ""}. Choisissez le paquet de votre ordinateur.`;
-      $("#hero-note").textContent = `Version ${version} · macOS, Windows et Linux · Codex, Claude Code ou ChatGPT`;
+      $("#release-line").textContent = [version, date].filter(Boolean).join(" · ");
+      $("#hero-note").textContent = version + " · ";
     }
   });
 
@@ -488,12 +524,12 @@ void main(){
     };
     if (mobileApple || /Android/.test(agent)) {
       const notice = $("#platform-notice");
-      notice.textContent = "Vous consultez cette page depuis un téléphone ou une tablette. TRACE s’installe sur un ordinateur : gardez ce lien pour y revenir.";
+      notice.textContent = t("TRACE s’installe sur ordinateur. Gardez ce lien pour plus tard et essayez la démo ici.", "TRACE runs on a computer. Save this link for later and try the demo here.");
       notice.hidden = false;
       return;
     }
     if (/Win/.test(platform)) return recommend("windows", "x86_64");
-    if (/Linux/.test(platform)) return recommend("linux", "x86_64");
+    if (/Linux/.test(platform) && !/arm|aarch/i.test(platform + agent)) return recommend("linux", "x86_64");
     if (!/mac/i.test(platform)) return;
     journey("macos");
     let arch = null;
