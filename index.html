@@ -79,7 +79,7 @@
     </div>
     <!-- The install guide hands Codex or Claude Code a prompt that downloads the package itself. -->
     <p class="hero-manual">Votre assistant installe TRACE pour vous. <a href="#telecharger">Pour télécharger manuellement</a></p>
-    <p class="hero-note" id="hero-note">macOS, Windows et Linux · avec Codex ou Claude Code</p>
+    <p class="hero-note" id="hero-note">macOS, Windows et Linux · Codex, Claude Code ou ChatGPT</p>
   </div>
 
   <div class="worlds-switch" id="worlds-switch" role="group" aria-label="Choisir le décor affiché">
@@ -242,7 +242,7 @@
     <p class="kicker reveal">Télécharger</p>
     <h2 class="reveal">Télécharger TRACE</h2>
     <p><a href="https://vlefils.github.io/trace-releases/alpha/terms.html">Conditions de l’alpha</a> · <a href="https://vlefils.github.io/trace-releases/alpha/privacy.html">Confidentialité</a> · <a href="https://vlefils.github.io/trace-releases/alpha/report.html">Signaler un problème</a></p>
-    <p class="section-lede reveal" id="release-line">Choisissez le paquet de votre ordinateur. Tout est inclus, sauf l'assistant qui fait vivre le maître du jeu.</p>
+    <p class="section-lede reveal" id="release-line">Choisissez le paquet de votre ordinateur.</p>
     <p class="notice reveal" id="platform-notice" hidden></p>
 
     <div class="downloads">
@@ -293,14 +293,14 @@
     <div class="needs reveal">
       <h3>Ce qu'il vous faut</h3>
       <ul>
-        <li><strong>Codex ou Claude Code, connecté à votre compte.</strong> Le maître du jeu passe par lui. L'<a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener">application Codex</a> suffit&nbsp;: aucune ligne de commande n'est nécessaire. TRACE ne copie ni jeton ni dossier de configuration.</li>
+        <li><strong>Un compte compatible avec Codex, Claude Code ou ChatGPT.</strong> Le maître du jeu utilise l’assistant de votre choix.</li>
         <li><strong>Une connexion Internet</strong> pendant le jeu.</li>
       </ul>
-      <p>Python, la base des comptes et tout le reste sont déjà dans le paquet. Rien d'autre à installer.</p>
+      <p>Python et la base des comptes sont inclus. <a href="https://github.com/vlefils/trace-releases/releases/latest">Voir les nouveautés de la dernière version</a></p>
     </div>
 
     <div class="assistants reveal">
-      <h3>Codex ou Claude Code&nbsp;: la seule différence</h3>
+      <h3>Quel assistant choisir pour le maître du jeu&nbsp;?</h3>
       <div class="assistants-grid">
         <div>
           <h4>Avec Codex</h4>
@@ -311,7 +311,7 @@
           <p>Le même jeu, les mêmes règles et les mêmes campagnes, <strong>sans génération de visuels</strong>&nbsp;: ni illustration de scène, ni portrait généré. Vous pouvez toujours importer un portrait.</p>
         </div>
       </div>
-      <p>Si les deux sont installés, TRACE prend Codex par défaut&nbsp;; le choix se change dans l'application.</p>
+      <p><strong>ChatGPT en solo (expérimental)</strong> fonctionne sans installer d’assistant et ne génère pas d’images. Dans le menu Assistant de TRACE, choisissez ChatGPT. Redémarrez les services, puis sélectionnez <strong>Continuer avec ChatGPT</strong> sur l’accueil. Les réponses et les préparations du MJ utilisent votre forfait.</p>
     </div>
   </div>
 </section>
@@ -334,8 +334,8 @@
         <p class="journey-lede">Pour macOS 15 ou plus récent. Le jeu s'ouvre dans sa propre fenêtre.</p>
         <ol class="steps">
           <li>
-            <h3>Installez Codex et connectez-vous</h3>
-            <p>Téléchargez l'application Codex sur son site, ouvrez-la et connectez-vous avec votre compte ChatGPT. TRACE s'en sert ensuite pour son maître du jeu.</p>
+            <h3>Choisissez votre assistant</h3>
+            <p>Si vous choisissez ChatGPT en solo, installez directement TRACE. Pour les illustrations, téléchargez l’application Codex, ouvrez-la et connectez-vous avec votre compte ChatGPT.</p>
             <p class="step-buttons"><a class="btn btn-primary btn-small" href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5m0-5-8 8M11 6H6v12h12v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Télécharger Codex</a></p>
             <p class="step-note">Vous préférez Claude Code&nbsp;? Suivez sa <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">page d'installation</a>. Avec lui, TRACE ne génère ni illustrations ni portraits&nbsp;; le reste du jeu est identique.</p>
           </li>
@@ -348,7 +348,7 @@ Si TRACE est déjà installé, mets-le à jour en conservant mes comptes et mes 
           </li>
           <li>
             <h3>Créez votre compte local et jouez</h3>
-            <p>TRACE vérifie que l'assistant répond, puis ouvre sa fenêtre. Créez un compte dans l'interface&nbsp;: il n'existe que sur votre Mac. Le menu <strong>TRACE → Assistant</strong> permet de passer de Codex à Claude Code. Vos parties sont dans <code>~/Library/Application Support/TRACE/</code>.</p>
+            <p>TRACE vérifie que l'assistant répond, puis ouvre sa fenêtre. Créez un compte dans l'interface&nbsp;: il n'existe que sur votre Mac. Le menu <strong>TRACE → Assistant</strong> permet de choisir votre assistant. Vos parties sont dans <code>~/Library/Application Support/TRACE/</code>.</p>
           </li>
         </ol>
         <details class="agent">
@@ -381,8 +381,8 @@ claude auth login</code><button type="button" class="copy" data-copy>Copier</but
         <p class="journey-lede">Pour Windows 10 ou 11, 64 bits. TRACE s'ouvre dans sa propre fenêtre.</p>
         <ol class="steps">
           <li>
-            <h3>Installez Codex et connectez-vous</h3>
-            <p>Téléchargez l'application Codex sur son site, ouvrez-la et connectez-vous avec votre compte ChatGPT. TRACE s'en sert ensuite pour son maître du jeu.</p>
+            <h3>Choisissez votre assistant</h3>
+            <p>Si vous choisissez ChatGPT en solo, installez directement TRACE. Pour les illustrations, téléchargez l’application Codex, ouvrez-la et connectez-vous avec votre compte ChatGPT.</p>
             <p class="step-buttons"><a class="btn btn-primary btn-small" href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5m0-5-8 8M11 6H6v12h12v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Télécharger Codex</a></p>
             <p class="step-note">Vous préférez Claude Code&nbsp;? Suivez sa <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">page d'installation</a>. Avec lui, TRACE ne génère ni illustrations ni portraits&nbsp;; le reste du jeu est identique.</p>
           </li>
@@ -408,7 +408,7 @@ Termine en me disant ce qui a été installé, où, avec quel assistant, et ce q
           </li>
           <li>
             <h3>Créez votre compte local et jouez</h3>
-            <p>Au premier lancement, TRACE propose un raccourci sur le Bureau et dans le menu Démarrer. Il vérifie ensuite que l'assistant répond et prépare la table, puis son bouton <strong>Jouer</strong> ouvre la partie dans sa propre fenêtre&nbsp;; <code>F11</code> la passe en plein écran. Fermer la partie ramène à la fenêtre TRACE&nbsp;: son bouton <strong>Assistant</strong> permet de passer de Codex à Claude Code, et la quitter arrête le jeu. Créez un compte dans l'interface&nbsp;: il n'existe que sur votre PC. Vos parties sont dans <code>%LOCALAPPDATA%\TRACE\</code>.</p>
+            <p>Au premier lancement, TRACE propose un raccourci sur le Bureau et dans le menu Démarrer. Il vérifie ensuite que l'assistant répond et prépare la table, puis son bouton <strong>Jouer</strong> ouvre la partie dans sa propre fenêtre&nbsp;; <code>F11</code> la passe en plein écran. Fermer la partie ramène à la fenêtre TRACE&nbsp;: son bouton <strong>Assistant</strong> permet de choisir votre assistant, et la quitter arrête le jeu. Créez un compte dans l'interface&nbsp;: il n'existe que sur votre PC. Vos parties sont dans <code>%LOCALAPPDATA%\TRACE\</code>.</p>
           </li>
         </ol>
         <details class="agent">
@@ -439,8 +439,8 @@ claude auth login</code><button type="button" class="copy" data-copy>Copier</but
         <p class="journey-lede">Pour Linux 64 bits avec glibc 2.35 ou plus récente&nbsp;: Ubuntu 22.04, Debian 12, Fedora récentes. Le jeu s'ouvre dans votre navigateur.</p>
         <ol class="steps">
           <li>
-            <h3>Installez Codex et connectez-vous</h3>
-            <p>Téléchargez l'application Codex sur son site, ouvrez-la et connectez-vous avec votre compte ChatGPT. Sur Linux, l'agent installera aussi la commande dont TRACE a besoin.</p>
+            <h3>Choisissez votre assistant</h3>
+            <p>Pour jouer en solo avec ChatGPT, passez directement à l’installation de TRACE. Pour jouer avec les illustrations de Codex, téléchargez l'application Codex sur son site, ouvrez-la et connectez-vous avec votre compte ChatGPT. Sur Linux, l'agent installera aussi la commande dont TRACE a besoin.</p>
             <p class="step-buttons"><a class="btn btn-primary btn-small" href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5m0-5-8 8M11 6H6v12h12v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Télécharger Codex</a></p>
             <p class="step-note">Vous préférez Claude Code&nbsp;? Suivez sa <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">page d'installation</a>. Avec lui, TRACE ne génère ni illustrations ni portraits&nbsp;; le reste du jeu est identique.</p>
           </li>
@@ -468,7 +468,7 @@ Termine en me disant ce qui a été installé, où, avec quel assistant, et ce q
           </li>
           <li>
             <h3>Créez votre compte local et jouez</h3>
-            <p>TRACE vérifie que l'assistant répond, puis ouvre le jeu dans votre navigateur. Une petite fenêtre TRACE reste ouverte&nbsp;: son bouton <strong>Assistant…</strong> permet de passer de Codex à Claude Code, et la fermer arrête le jeu. Créez un compte dans l'interface&nbsp;: il n'existe que sur votre ordinateur. Vos parties sont dans <code>~/.local/share/TRACE/</code>.</p>
+            <p>TRACE vérifie que l'assistant répond, puis ouvre le jeu dans votre navigateur. Une petite fenêtre TRACE reste ouverte&nbsp;: son bouton <strong>Assistant…</strong> permet de choisir votre assistant, et la fermer arrête le jeu. Créez un compte dans l'interface&nbsp;: il n'existe que sur votre ordinateur. Vos parties sont dans <code>~/.local/share/TRACE/</code>.</p>
           </li>
         </ol>
         <details class="agent">
@@ -514,8 +514,8 @@ tar -xzf TRACE-linux-x86_64.tar.gz</code><button type="button" class="copy" data
         <p>L'application ne demande ni abonnement ni paiement. Le maître du jeu utilise votre propre compte Codex ou Claude&nbsp;: ses capacités et ses quotas s'appliquent.</p>
       </details>
       <details>
-        <summary>Quelle différence entre Codex et Claude Code ?</summary>
-        <p>Le jeu est le même. Seul Codex sait produire des images&nbsp;: avec Claude Code, il n'y a ni illustration de scène ni portrait généré, et l'interface vous le rappelle. Vous pouvez changer d'assistant dans l'application sans perdre vos parties.</p>
+        <summary>Puis-je changer d’assistant sans perdre mes parties&nbsp;?</summary>
+        <p>Oui, vous conservez vos parties. Seul Codex génère les illustrations et les portraits. La connexion directe à ChatGPT est expérimentale et réservée au solo. Il faut se reconnecter après chaque redémarrage.</p>
       </details>
       <details>
         <summary>Peut-on jouer hors ligne ?</summary>
