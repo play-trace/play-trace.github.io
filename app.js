@@ -26,11 +26,26 @@
     $('a[href="#langues"]').addEventListener("click", () => { $("#langues").open = true; });
   });
 
+  /* ── Agrandissement partagé par toutes les captures ── */
+  const enlarge = (event, link, caption) => {
+    const dialog = $("#lightbox");
+    if (!dialog.showModal || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const image = $("img", dialog);
+    image.src = link.href;
+    image.alt = caption;
+    dialog.showModal();
+  };
+  safely("lightbox", () => {
+    const dialog = $("#lightbox");
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  });
+
   // Plain links still open the files if JavaScript is unavailable.
   safely("gallery", () => {
     const items = $$(".gallery-list a");
     const video = $(".screen video"), zoom = $(".zoom"), caption = $(".caption");
-    const dialog = $(".showcase dialog"), intro = caption.textContent;
+    const intro = caption.textContent;
     for (const link of items) {
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -52,15 +67,46 @@
         }
       });
     }
-    zoom.addEventListener("click", event => {
-      if (!dialog.showModal || event.ctrlKey || event.metaKey) return;
-      event.preventDefault();
-      const image = $("img", dialog);
-      image.src = zoom.href;
-      image.alt = caption.textContent;
-      dialog.showModal();
-    });
-    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+    zoom.addEventListener("click", event => enlarge(event, zoom, caption.textContent));
+  });
+
+  /* ── Écrans de la création et de la fiche : une vue à la fois ── */
+  safely("viewers", () => {
+    for (const viewer of $$("[data-viewer]")) {
+      const links = $$(".viewer-nav a", viewer), frame = $(".viewer-frame", viewer), next = $("[data-next]", viewer);
+      const title = $(".viewer-foot strong", viewer), text = $(".viewer-foot span", viewer);
+      let current = 0, turn = 0;
+      const mark = () => links.forEach((link, index) => {
+        link.parentElement.classList.toggle("is-past", index < current);
+        if (index === current) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
+      });
+      const show = async index => {
+        const link = links[index], mine = ++turn;
+        current = index;
+        mark();
+        // Seule la barre défile, jamais la page.
+        const bar = $(".viewer-nav", viewer);
+        bar.scrollTo({ left: link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+        title.textContent = link.textContent;
+        text.textContent = link.dataset.caption;
+        const fresh = $("img", frame).cloneNode();
+        fresh.loading = "eager"; fresh.src = link.href; fresh.alt = link.textContent;
+        fresh.style.setProperty("--at", link.dataset.at);
+        frame.classList.add("is-turning");
+        await Promise.all([fresh.decode().catch(() => {}), new Promise(resolve => setTimeout(resolve, calm ? 0 : 200))]);
+        if (mine !== turn) return;   // Une autre vue a été choisie entre-temps.
+        frame.href = link.href;
+        $("img", frame).replaceWith(fresh);
+        requestAnimationFrame(() => frame.classList.remove("is-turning"));
+      };
+      links.forEach((link, index) => link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        if (index !== current) show(index);
+      }));
+      frame.addEventListener("click", event => enlarge(event, frame, text.textContent));
+      if (next) { next.hidden = false; next.addEventListener("click", () => show((current + 1) % links.length)); }
+    }
   });
 
   /* ── Défilement : barre, rail latéral, barre du haut ── */
@@ -98,7 +144,7 @@
   /* ── Apparition au défilement, avec décalage entre voisins ── */
   safely("reveal", () => {
     document.documentElement.classList.add("js");
-    for (const group of $$(".features, .downloads, .intro")) {
+    for (const group of $$(".features, .downloads, .doors, .points")) {
       $$(":scope > .reveal", group).forEach((item, index) => item.style.setProperty("--d", `${index * 90}ms`));
     }
     const items = $$(".reveal");
@@ -313,13 +359,95 @@ void main(){
     };
   }
 
+  const D20 = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21L24 3z"/><path class="edges" d="M24 3v13m0 0l18-2.5M24 16L6 13.5M24 16l-9 16m9-16l9 16m-18 0h18m-18 0L6 34.5M33 32l9 2.5M15 32l9 13 9-13"/></svg>';
+  const throwDie = sides => 1 + Math.floor(Math.random() * sides);
+
+  /* ── Onglets : une carte ou un nom ouvre son panneau ── */
+  const tabbed = tabs => {
+    const select = (tab, focus) => {
+      for (const item of tabs) {
+        const on = item === tab;
+        item.setAttribute("aria-selected", String(on)); item.tabIndex = on ? 0 : -1;
+        document.getElementById(item.getAttribute("aria-controls")).hidden = !on;
+      }
+      if (focus) tab.focus();
+    };
+    select(tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0]);
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", event => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        select(tabs[(index + step + tabs.length) % tabs.length], true);
+      });
+    });
+  };
+
+  /* ── Systèmes de jeu : le même geste, tranché par les dés de chacun ── */
+  safely("systems", () => {
+    tabbed($$('#systems [role="tab"]'));
+    const D20_MOVES = {
+      fantasy: { bonus: 7, won: t("La serrure cède. Vous refermez derrière vous.", "The lock gives. You close the door behind you."), lost: t("La serrure résiste, et la ronde tourne déjà au coin.", "The lock holds, and the patrol is already turning the corner.") },
+      "the-hub": { bonus: 6, won: t("Le boîtier passe au vert. Personne n’a rien vu.", "The keypad turns green. Nobody saw a thing."), lost: t("Le boîtier bipe trois fois. Quelqu’un a entendu.", "The keypad beeps three times. Someone heard it.") },
+      libre: { bonus: 4, won: t("Un déclic. La porte s’ouvre sur le noir.", "A click. The door opens onto darkness."), lost: t("Votre outil casse net. Des pas approchent.", "Your pick snaps. Footsteps are getting closer.") },
+    };
+    const pause = ms => new Promise(resolve => setTimeout(resolve, calm ? 0 : ms));
+    for (const box of $$("[data-roll]")) {
+      const move = D20_MOVES[box.dataset.roll], pool = !move;
+      const row = document.createElement("div"), result = document.createElement("div");
+      row.className = "gesture-row";
+      result.className = "roll"; result.hidden = true; result.setAttribute("role", "status");
+      box.append(row, result);
+      const buttons = [];
+      const roll = async count => {
+        buttons.forEach(button => { button.disabled = true; });
+        result.hidden = false; result.className = "roll is-rolling"; result.setAttribute("aria-busy", "true");
+        result.innerHTML = pool ? `<span class="dice">${"<b>6</b>".repeat(count)}</span><span></span>` : `<span class="die">${D20}<b>20</b></span><span></span>`;
+        const faces = $$("b", result), line = result.lastElementChild, sides = pool ? 6 : 20;
+        line.textContent = t("Les dés roulent…", "Rolling…");
+        const until = performance.now() + (calm ? 0 : 800);
+        while (performance.now() < until) { faces.forEach(face => { face.textContent = throwDie(sides); }); await pause(60); }
+        const dice = faces.map(() => throwDie(sides));
+        faces.forEach((face, index) => { face.textContent = dice[index]; });
+        let outcome, detail, story;
+        if (pool) {
+          // Mêmes coûts que le jeu : 2 crans pour un risque sérieux, 1 de plus en cas d'échec, 2 pour l'effort.
+          const best = Math.max(...dice), effort = count > 3 ? 2 : 0;
+          faces[dice.indexOf(best)].classList.add("is-best");
+          outcome = best === 6 ? "win" : best >= 4 ? "mixed" : "loss";
+          const stress = effort + { win: 0, mixed: 2, loss: 3 }[outcome];
+          detail = { win: t("Réussite", "Success"), mixed: t("Réussite partielle", "Partial success"), loss: t("Échec", "Failure") }[outcome] + (stress ? t(` · stress +${stress}`, ` · stress +${stress}`) : "");
+          story = { win: t("La porte s’ouvre sans un bruit.", "The door opens without a sound."), mixed: t("La porte s’ouvre, mais la ronde a entendu quelque chose.", "The door opens, but the patrol heard something."), loss: t("La serrure tient bon et la ronde approche.", "The lock holds and the patrol is closing in.") }[outcome];
+        } else {
+          const total = dice[0] + move.bonus;
+          outcome = total >= 15 ? "win" : "loss";
+          detail = `${dice[0]} + ${move.bonus} = ${total} · ${outcome === "win" ? t("Réussite", "Success") : t("Échec", "Failure")}`;
+          story = outcome === "win" ? move.won : move.lost;
+        }
+        const strong = document.createElement("strong");
+        strong.textContent = detail;
+        line.replaceChildren(strong, document.createElement("br"), story);
+        result.className = `roll is-done is-${outcome}`; result.removeAttribute("aria-busy");
+        buttons.forEach(button => { button.disabled = false; });
+      };
+      const offer = (label, count, quiet) => {
+        const button = document.createElement("button");
+        button.type = "button"; button.className = `btn btn-small ${quiet ? "btn-ghost" : "btn-primary"}`; button.textContent = label;
+        button.addEventListener("click", () => roll(count));
+        buttons.push(button); row.append(button);
+      };
+      offer(t("Lancer les dés", "Roll the dice"), pool ? 3 : 1);
+      if (pool) offer(t("Forcer : +1 dé, +2 stress", "Push: +1 die, +2 stress"), 4, true);
+    }
+  });
+
   /* ── Scène jouable ── */
   safely("demo", () => {
     if (matchMedia("(max-width: 900px)").matches) $(".demo-info").open = false;
     const feed = $("#feed"), choices = $("#choices"), hpValue = $("#hp-value"), hpBar = $("#hp-bar");
     const MAX_HP = 28, intro = feed.innerHTML;
     const state = { profile: "cool", hp: MAX_HP, busy: false, turn: [], hpBefore: MAX_HP };
-    const DIE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21L24 3zM24 3v13m0 0l18-2.5M24 16L6 13.5M24 16l-9 16m9-16l9 16m-18 0h18m-18 0L6 34.5M33 32l9 2.5M15 32l9 13 9-13"/></svg>';
     const ACTIONS = [
       { label: t("Je longe le mur dans l’ombre jusqu’à la chapelle.", "I hug the wall, keeping to the shadows until I reach the chapel."), skill: t("Discrétion", "Stealth"), bonus: 4, difficulty: 16,
         outcome: (won, profile) => won
@@ -365,7 +493,7 @@ void main(){
     };
     const roll = async action => {
       const box = add("div", "roll is-rolling");
-      box.innerHTML = `<span class="die">${DIE}<b>20</b></span><span>${action.skill} ${t("· le dé roule…", "· rolling…")}</span>`;
+      box.innerHTML = `<span class="die">${D20}<b>20</b></span><span>${action.skill} ${t("· le dé roule…", "· rolling…")}</span>`;
       const face = $("b", box), line = box.lastElementChild;
       const until = performance.now() + (calm ? 0 : 950);
       while (performance.now() < until) { face.textContent = 1 + Math.floor(Math.random() * 20); await pause(55); }
@@ -439,26 +567,7 @@ void main(){
   });
 
   /* ── Onglets du guide ── */
-  safely("tabs", () => {
-    const tabs = $$('#install-tabs [role="tab"]');
-    const select = (tab, focus) => {
-      for (const item of tabs) {
-        const on = item === tab;
-        item.setAttribute("aria-selected", String(on)); item.tabIndex = on ? 0 : -1;
-        document.getElementById(item.getAttribute("aria-controls")).hidden = !on;
-      }
-      if (focus) tab.focus();
-    };
-    select(tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0]);
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => select(tab));
-      tab.addEventListener("keydown", event => {
-        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-        event.preventDefault();
-        select(tabs[(index + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
-      });
-    });
-  });
+  safely("tabs", () => tabbed($$('#install-tabs [role="tab"]')));
 
   /* ── Boutons « Copier » ── */
   safely("copy", () => {

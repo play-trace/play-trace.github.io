@@ -45,9 +45,10 @@
     <span>TRACE</span>
   </a>
   <nav class="topnav" aria-label="Sections">
-    <a href="#apercu">Gameplay</a>
+    <a href="#systemes">Systems</a>
+    <a href="#creation">Creation</a>
+    <a href="#personnage">Character</a>
     <a href="#demo">Demo</a>
-    <a href="#jeu">How it works</a>
     <a href="#mondes">Worlds</a>
     <a class="topnav-cta" href="#telecharger">Download</a>
   </nav>
@@ -60,6 +61,9 @@
   <span class="rail-line"><span id="rail-fill"></span></span>
   <i data-rail="top"></i>
   <i data-rail="apercu"></i>
+  <i data-rail="systemes"></i>
+  <i data-rail="creation"></i>
+  <i data-rail="personnage"></i>
   <i data-rail="demo"></i>
   <i data-rail="jeu"></i>
   <i data-rail="mondes"></i>
@@ -87,7 +91,7 @@
       </svg>
     </h1>
     <p class="lede">An AI Game Master. A world that remembers.</p>
-    <p class="pitch">Write what you want to try. The GM improvises what happens next. The game engine rolls the dice and tracks your choices.</p>
+    <p class="pitch">Choose your rules, create your character and write what you want to try. The GM improvises while the game engine rolls the dice and tracks your choices.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#demo">Play the demo</a>
       <a class="btn btn-ghost" href="#telecharger">Download for free</a>
@@ -123,14 +127,239 @@
         <a href="assets/game/en/atlas.jpg" data-caption="Known locations and the routes between them appear as you explore."><span>02</span>Atlas</a>
         <a href="assets/game/en/grid.jpg" data-caption="Plan a move on the grid. In tactical combat, your position and obstacles matter."><span>03</span>Tactical grid</a>
         <a href="assets/game/en/journal.jpg" data-caption="Look up a promise, a name or an objective before picking up where you left off."><span>04</span>Journal</a>
-        <a href="assets/game/en/bag.jpg" data-caption="Inspect a key, use an item or check how many coins you have left."><span>05</span>Inventory</a>
       </div>
       <p class="caption" aria-live="polite">Scripted gameplay demo with English narration and captions in English and French.</p>
     </div>
-    <dialog aria-label="Screenshot">
-      <form method="dialog"><button class="btn btn-ghost">Close ×</button></form>
-      <img alt="">
-    </dialog>
+  </div>
+</section>
+<!-- ───────────── Systèmes ───────────── -->
+<section class="section section-systems" id="systemes" data-section>
+  <div class="wrap">
+    <p class="kicker reveal">Game systems</p>
+    <h2 class="reveal">Which game are you playing?</h2>
+    <p class="section-lede reveal">Four systems, one Game Master. Yours decides the dice, the character sheet and what a wound costs you.</p>
+    <div class="systems" id="systems">
+      <div class="system-cards" role="tablist" aria-label="Game systems">
+        <button type="button" role="tab" class="system-card" id="system-fantasy" aria-controls="panel-fantasy" aria-selected="true">
+          <img src="assets/systems/fantasy.webp" alt="" width="640" height="960" loading="lazy" decoding="async">
+          <span class="system-name">Fantasy 5e</span>
+          <span class="system-tag">Steel, magic, and night falling.</span>
+        </button>
+        <button type="button" role="tab" class="system-card" id="system-the-hub" aria-controls="panel-the-hub" aria-selected="false">
+          <img src="assets/systems/the-hub.webp" alt="" width="640" height="960" loading="lazy" decoding="async">
+          <span class="system-name">5e Cyberpunk <em>The Hub</em></span>
+          <span class="system-tag">Paradise never sleeps. Neither do its contracts.</span>
+        </button>
+        <button type="button" role="tab" class="system-card" id="system-libre" aria-controls="panel-libre" aria-selected="false">
+          <img src="assets/systems/libre.webp" alt="" width="640" height="960" loading="lazy" decoding="async">
+          <span class="system-name">Freeform 5e</span>
+          <span class="system-tag">Every story, a single die.</span>
+        </button>
+        <button type="button" role="tab" class="system-card" id="system-d6" aria-controls="panel-d6" aria-selected="false">
+          <img src="assets/systems/d6.webp" alt="" width="640" height="960" loading="lazy" decoding="async">
+          <span class="system-name">Narrative d6</span>
+          <span class="system-tag">How far will you go to succeed?</span>
+        </button>
+      </div>
+      <div class="system-panel" role="tabpanel" id="panel-fantasy" aria-labelledby="system-fantasy">
+        <div class="system-text">
+          <h3>Fantasy 5e</h3>
+          <p class="system-story">A stone gate at the end of the valley. The lantern gutters, the wolves fall silent, and you save one spell for the worst moment.</p>
+          <dl class="system-facts">
+            <div><dt>Character</dt><dd>Twelve classes, nine species, multiclassing</dd></div>
+            <div><dt>Progression</dt><dd>Levels 1 to 20</dd></div>
+            <div><dt>Combat</dt><dd>Initiative, with or without a grid</dd></div>
+            <div><dt>Magic</dt><dd>Nearly 200 spells, slots and rests</dd></div>
+          </dl>
+          <p class="system-fit"><strong>Pick it if</strong> you like preparing spells, counting slots and feeling every level.</p>
+        </div>
+        <div class="gesture" data-roll="fantasy">
+          <p class="gesture-label">The same move in this system</p>
+          <p class="gesture-text">“I pick the lock before the patrol comes back.”</p>
+          <p class="gesture-rule"><strong>Sleight of Hand +7 vs DC 15</strong><small>Level 1 rogue: Dexterity +3, expertise +4</small></p>
+        </div>
+          <ul class="roster roster-long">
+            <li><img src="assets/systems/classes/barbarian.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Barbarian</span></li>
+            <li><img src="assets/systems/classes/bard.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Bard</span></li>
+            <li><img src="assets/systems/classes/cleric.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Cleric</span></li>
+            <li><img src="assets/systems/classes/druid.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Druid</span></li>
+            <li><img src="assets/systems/classes/sorcerer.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Sorcerer</span></li>
+            <li><img src="assets/systems/classes/fighter.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Fighter</span></li>
+            <li><img src="assets/systems/classes/wizard.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Wizard</span></li>
+            <li><img src="assets/systems/classes/monk.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Monk</span></li>
+            <li><img src="assets/systems/classes/warlock.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Warlock</span></li>
+            <li><img src="assets/systems/classes/paladin.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Paladin</span></li>
+            <li><img src="assets/systems/classes/ranger.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Ranger</span></li>
+            <li><img src="assets/systems/classes/rogue.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Rogue</span></li>
+          </ul>
+      </div>
+      <div class="system-panel" role="tabpanel" id="panel-the-hub" aria-labelledby="system-the-hub">
+        <div class="system-text">
+          <h3>5e Cyberpunk (The Hub)</h3>
+          <p class="system-story">Rain gleams on the gantries, an implant crackles, a client is waiting. You are a mercenary in a megacity where anything can be bought except trust.</p>
+          <dl class="system-facts">
+            <div><dt>Character</dt><dd>Six classes, eighteen paths, eight origins</dd></div>
+            <div><dt>Progression</dt><dd>Levels 1 to 12</dd></div>
+            <div><dt>Combat</dt><dd>Initiative, with or without a grid</dd></div>
+            <div><dt>Gear</dt><dd>Weapons, implants and drones, paid for in chromas</dd></div>
+          </dl>
+          <p class="system-fit"><strong>Pick it if</strong> you want contracts, hardware and a city where everything is negotiable.</p>
+        </div>
+        <div class="gesture" data-roll="the-hub">
+          <p class="gesture-label">The same move in this system</p>
+          <p class="gesture-text">“I pick the lock before the patrol comes back.”</p>
+          <p class="gesture-rule"><strong>Sleight of Hand +6 vs DC 15</strong><small>Level 5 Runner: Dexterity +3, proficiency +3</small></p>
+        </div>
+          <ul class="roster">
+            <li><img src="assets/systems/classes/brute.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Brute</span></li>
+            <li><img src="assets/systems/classes/gachette.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Gâchette</span></li>
+            <li><img src="assets/systems/classes/ferrailleur.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Ferrailleur</span></li>
+            <li><img src="assets/systems/classes/dopeur.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Dopeur</span></li>
+            <li><img src="assets/systems/classes/runner.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Runner</span></li>
+            <li><img src="assets/systems/classes/neuro.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Neuro</span></li>
+          </ul>
+      </div>
+      <div class="system-panel" role="tabpanel" id="panel-libre" aria-labelledby="system-libre">
+        <div class="system-text">
+          <h3>Freeform 5e</h3>
+          <p class="system-story">A detective in the rain, a captain without a ship, a village witch. You say what you attempt and the d20 decides.</p>
+          <dl class="system-facts">
+            <div><dt>Character</dt><dd>Described in a few words, no class to pick</dd></div>
+            <div><dt>Sheet</dt><dd>Written by the GM, tracked by the engine</dd></div>
+            <div><dt>Combat</dt><dd>One roll for a brief clash, initiative for the rest</dd></div>
+            <div><dt>Setting</dt><dd>Yours, whatever it is</dd></div>
+          </dl>
+          <p class="system-fit"><strong>Pick it if</strong> you have a story in mind and want to start right away.</p>
+        </div>
+        <div class="gesture" data-roll="libre">
+          <p class="gesture-label">The same move in this system</p>
+          <p class="gesture-text">“I pick the lock before the patrol comes back.”</p>
+          <p class="gesture-rule"><strong>Sleight of Hand +4 vs DC 15</strong><small>Sheet written by the GM: Dexterity +2, proficiency +2</small></p>
+        </div>
+          <ul class="roster">
+            <li><img src="assets/systems/genres/noir.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Noir</span></li>
+            <li><img src="assets/systems/genres/western.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Western</span></li>
+            <li><img src="assets/systems/genres/tale.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Fairy tale</span></li>
+            <li><img src="assets/systems/genres/scifi.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Sci-fi</span></li>
+            <li><img src="assets/systems/genres/spy.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Espionage</span></li>
+            <li><img src="assets/systems/genres/historical.webp" alt="" width="240" height="288" loading="lazy" decoding="async"><span>Historical</span></li>
+          </ul>
+      </div>
+      <div class="system-panel" role="tabpanel" id="panel-d6" aria-labelledby="system-d6">
+        <div class="system-text">
+          <h3>Narrative d6</h3>
+          <p class="system-story">A handful of dice leaves your hand. You may get what you want, though not without a cost.</p>
+          <dl class="system-facts">
+            <div><dt>Character</dt><dd>Four approaches, one to three dice each</dd></div>
+            <div><dt>Dice</dt><dd>A handful of d6, only the best one counts</dd></div>
+            <div><dt>Combat</dt><dd>No hit points, levels or initiative</dd></div>
+            <div><dt>Tension</dt><dd>Six steps of stress, then you need to rest</dd></div>
+          </dl>
+          <p class="system-fit"><strong>Pick it if</strong> you prefer hard choices to hit points.</p>
+        </div>
+        <div class="gesture" data-roll="d6">
+          <p class="gesture-label">The same move in this system</p>
+          <p class="gesture-text">“I pick the lock before the patrol comes back.”</p>
+          <p class="gesture-rule"><strong>Finesse, three dice, serious risk</strong><small>6: success. 4 or 5: partial success. 3 or less: failure.</small></p>
+        </div>
+          <ul class="pool">
+            <li><strong>Finesse</strong><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg></span><small>3 dice</small></li>
+            <li><strong>Insight</strong><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg></span><small>2 dice</small></li>
+            <li><strong>Presence</strong><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg></span><small>2 dice</small></li>
+            <li><strong>Force</strong><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/></svg></span><small>1 die</small></li>
+          </ul>
+      </div>
+    </div>
+    <p class="systems-outro">New to this? Start with Freeform 5e. A few words are enough to describe your character. Each game keeps its system to the end.</p>
+  </div>
+</section>
+
+<!-- ───────────── Création ───────────── -->
+<section class="section section-creation" id="creation" data-section>
+  <div class="wrap">
+    <p class="kicker reveal">Creation</p>
+    <h2 class="reveal">A world, then someone to live in it</h2>
+    <p class="section-lede reveal">Ten illustrated steps. Answer what inspires you and leave the rest to the GM.</p>
+    <div class="viewer viewer-thread reveal" data-viewer>
+      <nav class="viewer-nav" aria-label="Creation steps">
+        <ol>
+          <li><a href="assets/creation/en/genre.webp" data-caption="Blend as many of the twelve genres as you like, or use your own words. A post-apocalyptic western noir is a fine start." data-at="21% 0" aria-current="true"><span>Genre</span></a></li>
+          <li><a href="assets/creation/en/fabric.webp" data-caption="The era, the place of wonder, the tone. Whatever you leave open, the GM will decide." data-at="21% 0"><span>Fabric</span></a></li>
+          <li><a href="assets/creation/en/threshold.webp" data-caption="A place, an opening scene, a long quest. On the right, your world takes shape as you write." data-at="21% 0"><span>Threshold</span></a></li>
+          <li><a href="assets/creation/en/class.webp" data-caption="Every class has its own painting. Your sheet is worked out alongside while you make up your mind." data-at="72% 0"><span>Class</span></a></li>
+          <li><a href="assets/creation/en/abilities.webp" data-caption="Twenty-seven points to spend. A sound suggestion is already in place, so change only what you want." data-at="21% 0"><span>Strengths</span></a></li>
+          <li><a href="assets/creation/en/page.webp" data-caption="Read everything over at a glance. Edit a detail, then open the chronicle." data-at="21% 0"><span>First page</span></a></li>
+        </ol>
+      </nav>
+      <a class="viewer-frame" href="assets/creation/en/genre.webp" target="_blank" rel="noopener" aria-label="Enlarge screenshot">
+        <img src="assets/creation/en/genre.webp" alt="Genre" width="2000" height="1250" loading="lazy" decoding="async" style="--at:21% 0">
+      </a>
+      <div class="viewer-foot">
+        <p aria-live="polite"><strong>Genre</strong> <span>Blend as many of the twelve genres as you like, or use your own words. A post-apocalyptic western noir is a fine start.</span></p>
+          <button type="button" class="viewer-next" data-next hidden>Next step <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <p class="viewer-note">The rules text is in French for now, including class, spell and item names. The rest of the interface is in English.</p>
+    <div class="doors">
+      <article class="door reveal">
+        <img src="assets/creation/random.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+        <h3>Leave it to chance</h3>
+        <p>Make a wish, or don’t. Discover your world before creating your character.</p>
+      </article>
+      <article class="door reveal">
+        <img src="assets/creation/sheet-own.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+        <h3>Build your own sheet</h3>
+        <p>Class, path, origin, skills, spells and gear. The rules do the maths, you make the choices.</p>
+      </article>
+      <article class="door reveal">
+        <img src="assets/creation/sheet-gm.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+        <h3>Or let the GM write it</h3>
+        <p>Describe your character in a few words. You get a sheet that’s ready to play and fits their story.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Personnage ───────────── -->
+<section class="section section-sheet" id="personnage" data-section>
+  <div class="wrap">
+    <p class="kicker reveal">Character</p>
+    <h2 class="reveal">A sheet you actually play with</h2>
+    <p class="section-lede reveal">Meet Isaure, a level 5 wizard. Tap an ability, a spell or an item and its card opens alongside.</p>
+    <div class="viewer viewer-tabs reveal" data-viewer>
+      <nav class="viewer-nav" aria-label="Sheet views">
+        <ul>
+          <li><a href="assets/sheet/en/character.webp" data-caption="Defense, hit points, attacks and ready spells fit on a single screen. Skills follow the ability you pick." data-at="45% 50%" aria-current="true"><span>Character</span></a></li>
+          <li><a href="assets/sheet/en/spells.webp" data-caption="Your spells by level, with remaining slots, damage and range. “Cast” drafts your action and you decide when to send it." data-at="12% 50%"><span>Spells</span></a></li>
+          <li><a href="assets/sheet/en/talents.webp" data-caption="The road your class follows: what you’ve earned and what’s waiting at the next level." data-at="14% 50%"><span>Talents</span></a></li>
+          <li><a href="assets/sheet/en/equipment.webp" data-caption="What you hold and wear around you, the rest in your bag. Every weapon shows its rules." data-at="22% 50%"><span>Equipment</span></a></li>
+          <li><a href="assets/sheet/en/level.webp" data-caption="Recommended choices are already in place. Keep them, or go over each decision yourself." data-at="64% 50%"><span>Level up</span></a></li>
+          <li><a href="assets/sheet/en/story.webp" data-caption="The sheet opens on the left while the story goes on at the right. You never leave the table." data-at="7% 50%"><span>Beside the story</span></a></li>
+          <li><a href="assets/sheet/en/hub.webp" data-caption="Nyx, a hacker in Paradise. The rules change, the landmarks stay." data-at="44% 50%"><span>The Hub</span></a></li>
+        </ul>
+      </nav>
+      <a class="viewer-frame" href="assets/sheet/en/character.webp" target="_blank" rel="noopener" aria-label="Enlarge screenshot">
+        <img src="assets/sheet/en/character.webp" alt="Character" width="2000" height="1250" loading="lazy" decoding="async" style="--at:45% 50%">
+      </a>
+      <div class="viewer-foot">
+        <p aria-live="polite"><strong>Character</strong> <span>Defense, hit points, attacks and ready spells fit on a single screen. Skills follow the ability you pick.</span></p>
+      </div>
+    </div>
+    <p class="viewer-note">Screenshots from version 0.12 with demo characters. Class, spell and item names are in French for now.</p>
+    <div class="points">
+      <div class="reveal">
+        <h3>One tap, one card</h3>
+        <p>Anything you can tap explains itself: what it does, how many are left and how to use it.</p>
+      </div>
+      <div class="reveal">
+        <h3>A painted character</h3>
+        <p>With Codex, your character is painted from their description and takes their place at the center of the sheet.</p>
+      </div>
+      <div class="reveal">
+        <h3>Dice in the open</h3>
+        <p>Every roll appears in the story with its bonus, its total and the difficulty to beat.</p>
+      </div>
+    </div>
   </div>
 </section>
 <!-- ───────────── Demo ───────────── -->
@@ -265,7 +494,7 @@
             <p class="world-pitch">Imagine a character and the quest that awaits them.</p>
             <details>
               <summary>Read an excerpt</summary>
-              <p class="world-text">Describe a setting, a character and what they want. TRACE writes a playable opening with the same rules, engine and GM.</p>
+              <p class="world-text">Describe a setting, a character and what they want. TRACE writes a playable opening for <a href="#systemes">the system you choose</a>, with the same GM.</p>
               <p class="world-hook">“Find the ring before winter comes.”</p>
             </details>
       </div>
@@ -420,9 +649,13 @@
         <summary>What does signing in directly with ChatGPT involve?</summary>
         <p>This experimental mode is for local solo play only. TRACE sends your actions and game context to OpenAI. Both GM replies and background preparation count toward your plan’s usage limits. You’ll need to sign in again after restarting TRACE.</p>
       </details>
+      <details>
+        <summary>Which system should I start with?</summary>
+        <p>Freeform 5e, the default. You describe your character and the GM writes the sheet. Go for Fantasy 5e or The Hub if you enjoy building a character in detail, or Narrative d6 if you want a story without hit points. A game keeps its system. Written campaigns come with their own.</p>
+      </details>
       <details id="langues">
         <summary>Which languages are supported?</summary>
-        <p>The interface and new custom adventures support French, English, Spanish, German, Brazilian Portuguese, Russian, Simplified Chinese and Japanese. Choose your language in Settings before creating a world. Written campaigns and saved games keep their original language.</p>
+        <p>The interface and new custom adventures support French, English, Spanish, German, Brazilian Portuguese, Russian, Simplified Chinese and Japanese. Choose your language in Settings before creating a world. Written campaigns and saved games keep their original language. In sheets you build yourself, class, spell and item names are in French for now.</p>
       </details>
       <details>
         <summary>Can I play with friends?</summary>
@@ -446,12 +679,16 @@
       </details>
       <details>
         <summary>The GM made a mistake or stopped responding</summary>
-        <p>Resume an interrupted reply from the story. For a mistake, ask the GM for a correction in a private conversation. If the problem persists, review your bug report and choose what to attach before sending.</p>
+        <p>Resume an interrupted reply from the story. For a mistake, ask the GM for a correction in a private conversation: you see the proposal and its sources, then accept or decline. If the problem persists, review your bug report and choose what to attach before sending.</p>
       </details>
     </div>
     <p class="support">Trouble with the alpha? <a href="https://vlefils.github.io/trace-releases/alpha/report.html?lang=en">Report a problem</a></p>
   </div>
 </section>
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <form method="dialog"><button class="btn btn-ghost">Close ×</button></form>
+  <div class="lightbox-view"><img alt=""></div>
+</dialog>
 </main>
 <footer class="footer">
   <div class="wrap footer-row">
@@ -464,6 +701,7 @@
     <a href="https://vlefils.github.io/trace-releases/alpha/report.html?lang=en">Support</a>
     <a href="https://github.com/vlefils/trace-releases/releases">All releases</a>
   </div>
+  <p class="wrap legal">This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd">dndbeyond.com/srd</a>. The SRD 5.2.1 is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode">Creative Commons Attribution 4.0 International License</a>.</p>
 </footer>
 <script src="app.js" defer></script>
 </body>
